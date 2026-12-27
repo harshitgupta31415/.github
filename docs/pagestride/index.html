@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagestride guide · Generate a printable field report · Bloodstride Labs</title><meta name="description" content="Turn text into a paginated A4 PDF for distribution. Use headings to separate observations from follow-up actions.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/pagestride">GitHub ↗</a></header>
+<main><p class="eyebrow">Pagestride / Guide</p><h1>Generate a printable field report</h1><p class="lead">Turn text into a paginated A4 PDF for distribution. Use headings to separate observations from follow-up actions.</p>
+<nav><a href="https://pagestride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/pagestride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Use this for text reports with a fixed layout. Choose Docstride when the recipient needs to edit the document.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/pagestride.git
+cd pagestride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile, writeFile} from &#x27;node:fs/promises&#x27;
+import {createPagestride} from &#x27;./web/pagestride.mjs&#x27;
+const lib = await createPagestride(await readFile(&#x27;./web/pagestride.wasm&#x27;))
+const file = lib.write(&quot;# Field report\nStation A recorded 24 readings.\nStation B recorded 16 readings.\n\n# Next steps\nReview (and archive) the observations.&quot;)
+await writeFile(&#x27;example.pdf&#x27;, file)</code></pre>
+<aside><strong>Expected result</strong><p>Open example.pdf and check the Field report and Next steps headings. Parentheses in the text should remain visible.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=pagestride">Contribute to Pagestride →</a></footer>
+</main></body></html>

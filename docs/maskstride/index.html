@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maskstride guide · Score a segmentation prediction · Bloodstride Labs</title><meta name="description" content="Measure agreement between a prediction and a reference mask. Intersection over union divides shared foreground by all foreground pixels in either mask.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/maskstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Maskstride / Guide</p><h1>Score a segmentation prediction</h1><p class="lead">Measure agreement between a prediction and a reference mask. Intersection over union divides shared foreground by all foreground pixels in either mask.</p>
+<nav><a href="https://maskstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/maskstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Use matching dimensions and threshold probability maps first. The JavaScript example covers overlap. Use the Python package for camera and video workflows.</p><h3>Use Node.js 22 or newer</h3><pre><code>npm install maskstride@0.3.0</code></pre><h3>Save as example.mjs and run node example.mjs</h3><pre><code>import { load } from &quot;maskstride&quot;;
+
+const overlap = await load();
+const a = Uint8Array.of(1, 1, 0, 0);
+const b = Uint8Array.of(0, 1, 1, 0);
+console.log(overlap(a, b));          // 0.3333333333333333
+console.log(overlap(a, b, &quot;dice&quot;));  // 0.5</code></pre><h3>Python alternative for image and video processing</h3><pre><code>python -m pip install maskstride==0.3.0</code></pre>
+<aside><strong>Expected result</strong><p>One of three foreground pixels is shared. IoU is 1/3 and Dice is 0.5.</p></aside></section>
+<section><h2>Foreground count and bounds</h2><p class="figures">Maskstride · 0.442 ms <span>vs</span> OpenCV · 0.708 ms</p><p>Median per batch of eight binary masks over 100 samples, including allocation. Camera throughput is a separate workload. Results vary by input and machine.</p><a href="https://maskstride.vercel.app/#bench">All measured cases and alternatives →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=maskstride">Contribute to Maskstride →</a></footer>
+</main></body></html>

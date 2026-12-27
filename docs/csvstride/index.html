@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Csvstride guide · Import a quoted address · Bloodstride Labs</title><meta name="description" content="Read a CSV export without splitting quoted commas or losing leading zeros from identifiers. Switch delimiters for pipe-separated files.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/csvstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Csvstride / Guide</p><h1>Import a quoted address</h1><p class="lead">Read a CSV export without splitting quoted commas or losing leading zeros from identifiers. Switch delimiters for pipe-separated files.</p>
+<nav><a href="https://csvstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/csvstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Strict mode rejects ragged rows. Keyed records need unique nonempty headers. Limit input to 4 MiB and 500,000 cells.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/csvstride.git
+cd csvstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;
+import {createCsvstride} from &#x27;./web/csvstride.mjs&#x27;
+const lib = await createCsvstride(await readFile(&#x27;./web/csvstride.wasm&#x27;))
+const rows = lib.parse(&#x27;name,city\nAna,&quot;Paris, FR&quot;&#x27;)
+console.log(rows) // [[&#x27;name&#x27;, &#x27;city&#x27;], [&#x27;Ana&#x27;, &#x27;Paris, FR&#x27;]]
+console.log(lib.records(&#x27;id|name\n001|Tea&#x27;, {delimiter:&#x27;|&#x27;}))</code></pre>
+<aside><strong>Expected result</strong><p>Paris, FR stays in one cell. The item ID remains the three-character string 001.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=csvstride">Contribute to Csvstride →</a></footer>
+</main></body></html>

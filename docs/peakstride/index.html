@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peakstride guide · Draw a waveform preview · Bloodstride Labs</title><meta name="description" content="Summarize interleaved PCM16 samples for each channel. Merge neighboring windows when the user zooms out of an audio timeline.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/peakstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Peakstride / Guide</p><h1>Draw a waveform preview</h1><p class="lead">Summarize interleaved PCM16 samples for each channel. Merge neighboring windows when the user zooms out of an audio timeline.</p>
+<nav><a href="https://peakstride-two.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/peakstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Each record stores four integers. Divide total energy by total sample count before taking the square root for RMS. Short windows need their true count.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/peakstride.git
+cd peakstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import { readFile } from &#x27;node:fs/promises&#x27;
+import { createPeakstride } from &#x27;./web/peakstride.mjs&#x27;
+
+const lib = await createPeakstride(await readFile(&#x27;./web/peakstride.wasm&#x27;))
+const pcm = Int16Array.of(-5, 2, 3, 4, 1, -8) // three stereo frames
+const fine = lib.envelope(pcm, 2, 2)
+const coarse = lib.reduce(fine, 2, 2)
+console.log([...coarse]) // [-5n, 3n, 35n, 3n, -8n, 4n, 84n, 3n]</code></pre>
+<aside><strong>Expected result</strong><p>The first merged record has minimum -5, maximum 3, energy 35 and three samples. The other record has energy 84.</p></aside></section>
+<section><h2>10 seconds of mono PCM16</h2><p class="figures">Peakstride · 1,715 µs <span>vs</span> NumPy reshape · 3,532.5 µs</p><p>Median at 48 kHz with 64 frames per window on an Intel Core i5-13420H. NumPy reduceat took 6,704.4 µs. Results vary by input and machine.</p><a href="https://peakstride-two.vercel.app/#benchmarks">All measured cases and alternatives →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=peakstride">Contribute to Peakstride →</a></footer>
+</main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forgestride guide · Find open starter issues · Bloodstride Labs</title><meta name="description" content="Build a contribution dashboard with the GitHub REST API. The client follows pagination links and returns the remaining request budget.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/forgestride">GitHub ↗</a></header>
+<main><p class="eyebrow">Forgestride / Guide</p><h1>Find open starter issues</h1><p class="lead">Build a contribution dashboard with the GitHub REST API. The client follows pagination links and returns the remaining request budget.</p>
+<nav><a href="https://forgestride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/forgestride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Public requests can hit GitHub’s rate limit. Check the remaining budget before requesting another page. Keep credentials out of browser code.</p><h3>Use a Python virtual environment</h3><pre><code>git clone https://github.com/Bloodstride-Labs/forgestride.git
+cd forgestride
+python -m pip install .</code></pre><h3>Save as example.py and run python example.py</h3><pre><code>from forgestride import Client
+client = Client()
+result = client.repo(&quot;Bloodstride-Labs&quot;, &quot;bloodframe&quot;)
+print(result.data[&quot;full_name&quot;], result.remaining)
+for issue in client.issues(&quot;Bloodstride-Labs&quot;, &quot;bloodframe&quot;,
+                           {&quot;state&quot;: &quot;open&quot;, &quot;labels&quot;: &quot;good first issue&quot;, &quot;per_page&quot;: 10},
+                           max_pages=2):
+    print(issue[&quot;number&quot;], issue[&quot;title&quot;])</code></pre><h3>JavaScript alternative · run as example.mjs in the package root with Node 22+</h3><pre><code>import { createClient } from &#x27;@bloodstride-labs/forgestride&#x27;
+const client = await createClient()
+const result = await client.repo(&#x27;Bloodstride-Labs&#x27;, &#x27;bloodframe&#x27;)
+console.log(result.data.full_name, result.remaining)
+for await (const issue of client.issues(&#x27;Bloodstride-Labs&#x27;, &#x27;bloodframe&#x27;,
+    {state:&#x27;open&#x27;, labels:&#x27;good first issue&#x27;, per_page:10}, 2)) {
+  console.log(issue.number, issue.title)
+}</code></pre>
+<aside><strong>Expected result</strong><p>The first line identifies Bloodstride-Labs/bloodframe. Issue numbers and titles follow when the query matches. An empty result is valid.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=forgestride">Contribute to Forgestride →</a></footer>
+</main></body></html>

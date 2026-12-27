@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse ASGI guide · Serve a FastAPI route · Bloodstride Labs</title><meta name="description" content="Run a local HTTP service that returns JSON from a Python handler. Pulse manages connections and schedules the ASGI application.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi">GitHub ↗</a></header>
+<main><p class="eyebrow">Pulse ASGI / Guide</p><h1>Serve a FastAPI route</h1><p class="lead">Run a local HTTP service that returns JSON from a Python handler. Pulse manages connections and schedules the ASGI application.</p>
+<nav><a href="https://pulse-asgi.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>This alpha example needs Linux x86-64, glibc 2.34+ and CPython 3.12. Bind to loopback while testing.</p><h3>Use a Python virtual environment</h3><pre><code>python -m pip install --upgrade https://github.com/Bloodstride-Labs/pulse-asgi/releases/download/v0.1.0a5/pulse_asgi-0.1.0a5-cp312-cp312-manylinux_2_34_x86_64.whl
+python -m pip install fastapi</code></pre><h3>Save as main.py</h3><pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&quot;/hello/{name}&quot;)
+async def hello(name: str):
+    return {&quot;hello&quot;: name}</code></pre><h3>Start the server</h3><pre><code>pulse-asgi main:app --host 127.0.0.1 --port 8000</code></pre><h3>Test from a second terminal</h3><pre><code>curl --fail http://127.0.0.1:8000/hello/world
+# {&quot;hello&quot;:&quot;world&quot;}</code></pre>
+<aside><strong>Expected result</strong><p>Request /hello/world from a second terminal. Expect HTTP 200 and {"hello":"world"}. Press Ctrl+C in the first terminal to stop.</p></aside></section>
+<section><h2>FastAPI on one GitHub runner</h2><p class="figures">Pulse ASGI · 10,452.2 req/s <span>vs</span> Uvicorn · 8,194.4 req/s</p><p>Median throughput at 64 clients in six rounds with one worker. Median p99 was 18.744 ms for alpha 5 and 26.405 ms for Uvicorn. Results vary by input and machine.</p><a href="https://pulse-asgi.vercel.app/#benchmarks">All measured cases and alternatives →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=pulse-asgi">Contribute to Pulse ASGI →</a></footer>
+</main></body></html>

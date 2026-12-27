@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framegate guide · Find a changed region · Bloodstride Labs</title><meta name="description" content="Compare two video frames before sending a crop to an expensive model. The bounding rectangle tells you which region to process.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/framegate">GitHub ↗</a></header>
+<main><p class="eyebrow">Framegate / Guide</p><h1>Find a changed region</h1><p class="lead">Compare two video frames before sending a crop to an expensive model. The bounding rectangle tells you which region to process.</p>
+<nav><a href="https://framegate.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/framegate#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Use the same dimensions and channel layout for both frames. The Python example needs standard CPython 3.11+ and NumPy 2.x on x64.</p><h3>Use a Python virtual environment and choose the command for your OS</h3><pre><code># Windows x64, standard CPython 3.11+
+python -m pip install https://github.com/Bloodstride-Labs/framegate/releases/download/v0.1.5/framegate-0.1.5-cp311-abi3-win_amd64.whl
+
+# Linux x86-64, standard CPython 3.11+
+python -m pip install https://github.com/Bloodstride-Labs/framegate/releases/download/v0.1.5/framegate-0.1.5-cp311-abi3-linux_x86_64.whl</code></pre><h3>Save as example.py and run python example.py</h3><pre><code>import numpy as np
+import framegate as fg
+
+a = np.zeros((720, 1280, 3), np.uint8)
+b = a.copy()
+b[100:120, 200:205, 2] = 25
+result = fg.compare(a, b, threshold=12, tile=(64, 64))
+print(result.count, result.rect)    # 100 (200, 100, 5, 20)
+print(result.tiles.shape)           # (12, 20, 5)</code></pre>
+<aside><strong>Expected result</strong><p>Changing a 5 by 20 patch produces 100 changed pixels and the rectangle (200, 100, 5, 20).</p></aside></section>
+<section><h2>1080p BGR camera pan</h2><p class="figures">Framegate · 0.8908 ms <span>vs</span> OpenCV · 5.5167 ms</p><p>Median per pair, 1,200 samples per workflow. Framegate 0.1.5 and OpenCV returned matching counts and bounds. Results vary by input and machine.</p><a href="https://framegate.vercel.app/#benchmarks">All measured cases and alternatives →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=framegate">Contribute to Framegate →</a></footer>
+</main></body></html>

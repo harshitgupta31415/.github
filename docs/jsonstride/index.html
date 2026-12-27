@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jsonstride guide · Extract a large order ID · Bloodstride Labs</title><meta name="description" content="Read a value from a nested API response with JSON Pointer while keeping the original numeric digits.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/jsonstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Jsonstride / Guide</p><h1>Extract a large order ID</h1><p class="lead">Read a value from a nested API response with JSON Pointer while keeping the original numeric digits.</p>
+<nav><a href="https://jsonstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/jsonstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Keep large IDs as text when passing them to JavaScript. In pointer tokens, escape a slash as ~1 and a tilde as ~0.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/jsonstride.git
+cd jsonstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;
+import {createJsonstride} from &#x27;./web/jsonstride.mjs&#x27;
+const lib = await createJsonstride(await readFile(&#x27;./web/jsonstride.wasm&#x27;))
+const doc = &#x27;{&quot;orders&quot;:[{&quot;id&quot;:9007199254740993}]}&#x27;
+console.log(lib.select(doc, &#x27;/orders/0/id&#x27;)) // &#x27;9007199254740993&#x27;
+console.log(lib.compact(&#x27;[ 1, &quot;a b&quot; ]&#x27;)) // &#x27;[1,&quot;a b&quot;]&#x27;</code></pre>
+<aside><strong>Expected result</strong><p>The ID is 9007199254740993. Compacting the array removes layout whitespace but preserves the space inside the string.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=jsonstride">Contribute to Jsonstride →</a></footer>
+</main></body></html>

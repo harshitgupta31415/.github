@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docstride guide · Write an editable weekly report · Bloodstride Labs</title><meta name="description" content="Generate a Word document from plain text, tab-separated rows and a page break. Use it when someone needs to edit the result.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/docstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Docstride / Guide</p><h1>Write an editable weekly report</h1><p class="lead">Generate a Word document from plain text, tab-separated rows and a page break. Use it when someone needs to edit the result.</p>
+<nav><a href="https://docstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/docstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Use a heading marker at the start of a line and three hyphens on their own line for a page break. The input uses a small text format.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/docstride.git
+cd docstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile, writeFile} from &#x27;node:fs/promises&#x27;
+import {createDocstride} from &#x27;./web/docstride.mjs&#x27;
+const lib = await createDocstride(await readFile(&#x27;./web/docstride.wasm&#x27;))
+const file = lib.write(&quot;# Weekly report\nOrders shipped from two regions.\nRegion\tOrders\nEast\t24\nWest\t16\n---\n# Notes\nCheck stock on Friday.&quot;)
+await writeFile(&#x27;example.docx&#x27;, file)</code></pre>
+<aside><strong>Expected result</strong><p>Open example.docx. The report contains a regional orders table and a Notes heading on the next page.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=docstride">Contribute to Docstride →</a></footer>
+</main></body></html>

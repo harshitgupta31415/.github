@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Textstride guide · Suggest a label correction · Bloodstride Labs</title><meta name="description" content="Rank a short list of labels by edit distance. A cutoff keeps distant suggestions out of the result.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/textstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Textstride / Guide</p><h1>Suggest a label correction</h1><p class="lead">Rank a short list of labels by edit distance. A cutoff keeps distant suggestions out of the result.</p>
+<nav><a href="https://textstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/textstride#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>The comparison measures spelling. Normalize case and Unicode consistently before matching if your application treats variants as identical.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/textstride.git
+cd textstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;
+import {createTextstride} from &#x27;./web/textstride.mjs&#x27;
+const lib = await createTextstride(await readFile(&#x27;./web/textstride.wasm&#x27;))
+console.log(lib.distance(&#x27;kitten&#x27;,&#x27;sitting&#x27;)) // 3
+console.log(lib.rank(&#x27;cat&#x27;,[&#x27;cart&#x27;,&#x27;cat&#x27;,&#x27;kitten&#x27;],1))</code></pre>
+<aside><strong>Expected result</strong><p>The distance from kitten to sitting is 3. With a cutoff of 1, cat comes before cart and kitten is excluded.</p></aside></section>
+
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=textstride">Contribute to Textstride →</a></footer>
+</main></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windowjoin guide · Match events to sensor readings · Bloodstride Labs</title><meta name="description" content="Index a station history once and look up the latest reading at each event time. Reuse that index for the next batch.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/windowjoin">GitHub ↗</a></header>
+<main><p class="eyebrow">Windowjoin / Guide</p><h1>Match events to sensor readings</h1><p class="lead">Index a station history once and look up the latest reading at each event time. Reuse that index for the next batch.</p>
+<nav><a href="https://windowjoin.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/windowjoin#readme">API &amp; setup ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><p>Use 64-bit Python 3.10+ and an x86-64-v3 CPU. Rebuild the index after changing the history.</p><h3>Use a Python virtual environment and choose the command for your OS</h3><pre><code># Windows
+python -m pip install https://github.com/Bloodstride-Labs/windowjoin/releases/download/v0.6.0/windowjoin-0.6.0-py3-none-win_amd64.whl
+
+# Linux
+python -m pip install https://github.com/Bloodstride-Labs/windowjoin/releases/download/v0.6.0/windowjoin-0.6.0-py3-none-linux_x86_64.whl</code></pre><h3>Save as example.py and run python example.py</h3><pre><code>from windowjoin import Index
+
+# Unsorted station codes and event times, with two readings at tick 20.
+idx = Index([7, 3, 7, 7, 7], [40, 9, 10, 20, 20])
+
+assert idx.query([7, 3, 8], [21, 12, 15]).tolist() == [4, 1, -1]
+assert idx.query([7], [20], direction=&quot;forward&quot;).tolist() == [3]
+assert idx.query([7], [30], direction=&quot;nearest&quot;).tolist() == [4]
+assert idx.query([7], [20], allow_exact_matches=False, tolerance=5).tolist() == [-1]
+
+for offset, rows in idx.chunks([7, 3, 7], [15, 9, 41], size=2):
+    print(offset, rows)  # 0 [2 1], then 2 [0]</code></pre>
+<aside><strong>Expected result</strong><p>The first query returns [4, 1, -1]. The last station has no match. Check for -1 before indexing a Python array.</p></aside></section>
+<section><h2>One million rows, 1,024 probes</h2><p class="figures">Windowjoin · 11.62 ms <span>vs</span> Polars · 16.57 ms</p><p>Median first call including setup for a uniform initial sweep. pandas took 28.47 ms. Repeated probes have a different cost. Results vary by input and machine.</p><a href="https://windowjoin.vercel.app/#cost">All measured cases and alternatives →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=windowjoin">Contribute to Windowjoin →</a></footer>
+</main></body></html>
