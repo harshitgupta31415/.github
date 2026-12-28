@@ -187,9 +187,6 @@
       <li data-kind="Tests" data-level="Starter" data-issue="14">
         <a href="https://github.com/Bloodstride-Labs/forgestride/issues/14"><small><span>#14 · Tests</span>Starter</small><strong>Test a contributor page cap with a hostile-looking display name ↗</strong><p>Return a first page containing an anonymous record and a login with punctuation in a fake transport.</p><b>Tests</b></a>
       </li>
-      <li data-kind="SDK" data-level="Intermediate" data-issue="15">
-        <a href="https://github.com/Bloodstride-Labs/forgestride/issues/15"><small><span>#15 · SDK</span>Intermediate</small><strong>Add conditional contributor snapshots for repeated dashboard reads ↗</strong><p>Cache each page by query and ETag.</p><b>SDK</b></a>
-      </li>
     </ul>
   </section>
 
@@ -362,9 +359,6 @@
       <li data-kind="Blood" data-level="Advanced" data-issue="19">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/19"><small><span>#19 · Blood</span>Advanced</small><strong>Add rolling statistics for streaming sensor measurements ↗</strong><p>Build on #8. See the issue for acceptance checks.</p><b>Blood</b></a>
       </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="20">
-        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/20"><small><span>#20 · Blood</span>Advanced</small><strong>Fit a weighted line for uneven measurement quality ↗</strong><p>Build on #8. See the issue for acceptance checks.</p><b>Blood</b></a>
-      </li>
       <li data-kind="Browser" data-level="Advanced" data-issue="21">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/21"><small><span>#21 · Browser</span>Advanced</small><strong>Create a CSV calibration lab with residuals and export ↗</strong><p>Build on #15. See the issue for acceptance checks.</p><b>Browser</b></a>
       </li>
@@ -373,12 +367,6 @@
       </li>
       <li data-kind="Tests" data-level="Starter" data-issue="25">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/25"><small><span>#25 · Tests</span>Starter</small><strong>Check forecast error invariance under a shared offset ↗</strong><p>Use a pair of small integer series, then add the same exactly representable offset to both.</p><b>Tests</b></a>
-      </li>
-      <li data-kind="Blood" data-level="Intermediate" data-issue="26">
-        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/26"><small><span>#26 · Blood</span>Intermediate</small><strong>Support weighted forecast metrics ↗</strong><p>Add a Blood export with finite nonnegative weights.</p><b>Blood</b></a>
-      </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="27">
-        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/27"><small><span>#27 · Blood</span>Advanced</small><strong>Evaluate regression models with rolling-origin backtesting ↗</strong><p>Split an ordered series into expanding training sets and fixed prediction horizons.</p><b>Blood</b></a>
       </li>
     </ul>
   </section>
@@ -462,22 +450,6 @@
           <strong>Explain why a filled square has two different area measurements ↗</strong>
           <p>A contour connects pixel centers.</p>
           <b>docs/video-and-contours.md</b>
-        </a>
-      </li>
-      <li data-kind="Tests Python" data-level="Intermediate" data-issue="22">
-        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/22">
-          <small><span>#22 · Tests · Python</span>Intermediate</small>
-          <strong>Test output playback rate overrides on a generated video ↗</strong>
-          <p>Cover the process function’s fps override without changing the capture rate.</p>
-          <b>test_media.py</b>
-        </a>
-      </li>
-      <li data-kind="Python" data-level="Advanced" data-issue="23">
-        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/23">
-          <small><span>#23 · Python</span>Advanced</small>
-          <strong>Expose a fixed segmentation cutoff for repeatable video processing ↗</strong>
-          <p>Add an optional threshold argument for the mask and outline modes.</p>
-          <b>process_video.py</b>
         </a>
       </li>
     </ul>
@@ -595,17 +567,6 @@
           <p>Changing the CPython selector edits a long wheel URL.</p>
           <b>site/pulse.js</b>
         </a>
-      </li>
-      <li data-kind="Docs" data-level="Intermediate" data-issue="28">
-        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/28">
-          <small><span>#28 · Docs</span>Intermediate</small>
-          <strong>Document how to budget connections across workers ↗</strong>
-          <p>Show how per-worker limits and per-process app resources interact using two workers, a connection limit of 128 and a pool of ten database connections per worker.</p>
-          <b>docs/operations.md</b>
-        </a>
-      </li>
-      <li data-kind="Python" data-level="Advanced" data-issue="38">
-        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/38"><small><span>#38 · Python</span>Advanced</small><strong>Expose graceful drain state during worker shutdown ↗</strong><p>Expose a local readiness signal that changes before a worker stops accepting new requests.</p><b>Python</b></a>
       </li>
     </ul>
   </section>
@@ -809,7 +770,7 @@
       <li><h3>Run the example</h3><p>Fork the repo, clone your fork and branch from the default branch. For a browser task, use <code>web</code> for the new libraries and SDK. For Maskstride, Framegate, Windowjoin or Pulse ASGI, use <code>site</code>. Run the matching command from the repo root and open <a href="http://127.0.0.1:8000/">localhost on port 8000</a>.</p>
         <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory site
 python -m http.server 8000 --bind 127.0.0.1 --directory web</code></pre></li>
-      <li><h3>Share the result</h3><p>Run the checks listed in the issue. Use the repository’s PR template. Link the issue and report the checks you ran. Under AI disclosure, write <code>AI assistance: No</code> or <code>AI assistance: Yes</code>. If you used AI, describe its role and how you verified the result on the following lines. If you get stuck, ask in the project’s welcome discussion with a small example.</p></li>
+      <li><h3>Share the result</h3><p>Run the checks listed in the issue. Use the repository’s PR template. Link the issue and report the checks you ran. Unless you are the maintainer account harshitgupta31415, under AI disclosure write <code>AI assistance: No</code> or <code>AI assistance: Yes</code>. For Yes, add a separate <code>Model:</code> line naming the models used, then describe their role and how you verified the result. If you get stuck, ask in the project’s welcome discussion with a small example.</p></li>
     </ol>
   </section>
 </main>

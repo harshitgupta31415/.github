@@ -15,6 +15,12 @@ async def hello(name: str):
     return {&quot;hello&quot;: name}</code></pre><h3>Start the server</h3><pre><code>pulse-asgi main:app --host 127.0.0.1 --port 8000</code></pre><h3>Test from a second terminal</h3><pre><code>curl --fail http://127.0.0.1:8000/hello/world
 # {&quot;hello&quot;:&quot;world&quot;}</code></pre>
 <aside><strong>Expected result</strong><p>Request /hello/world from a second terminal. Expect HTTP 200 and {"hello":"world"}. Press Ctrl+C in the first terminal to stop.</p></aside></section>
+<section id="production"><h2>Monitor a draining worker</h2><p>On Linux, use the current source build. The worker holds a private lock after startup and releases it before closing its listener. Probe the lock with the numeric worker PID from a second terminal. Checking file existence alone cannot distinguish stale markers left by a crash.</p>
+<pre><code>mkdir -m 700 ./pulse-ready
+pulse-asgi main:app --ready-dir ./pulse-ready --grace 20
+# Second terminal, using the actual worker PID
+python -m pulse_asgi.readiness ./pulse-ready WORKER_PID</code></pre>
+<a href="https://github.com/Bloodstride-Labs/pulse-asgi#readme">Read the source guide ↗</a></section>
 <section id="advanced"><h2>Collect structured access records</h2><p>Build the current Linux checkout before using this option. JSON records on stderr include worker PID, outcome, status, elapsed milliseconds and accepted HTTP body bytes. They omit paths, headers, query strings and exception text. Body bytes do not confirm network delivery. Application logging is separate.</p>
 <pre><code>pulse-asgi main:app --access-log-json --host 127.0.0.1 --port 8000</code></pre>
 <a href="https://github.com/Bloodstride-Labs/pulse-asgi#readme">Current source and API limits ↗</a></section>

@@ -18,6 +18,14 @@ const groups = table.group(Uint32Array.of(0, 0, 1), v, rows, 2)
 console.log([...groups]) // 1n, 3n, 3n, 3n, 1n, 4n, 4n, 4n
 console.log([...table.rolling(v, 3, valid)]) // 3n, 1n, 3n, 1n, 7n, 2n</code></pre>
 <aside><strong>Expected result</strong><p>Rows 0 and 2 survive the filter. Gathering these IDs returns 3 and 4 in that order. Repeating an ID repeats its value and validity byte. The last rolling window has sum 7 and count 2, so its mean is 3.5.</p></aside></section>
+<section id="production"><h2>Join a CSV file to a customer table</h2><p>Use the table instance from the quickstart. The streaming reader retains field and quote state across chunks. It buffers rows for type inference. The limit is 16 MiB and 500,000 fields. Each pair contains the original row positions. A right ID of −1 is a miss.</p>
+<pre><code>const reader = table.csvReader({types: {customer: &#x27;int32&#x27;}})
+reader.push(new TextEncoder().encode(&#x27;customer,amount\n7,9\n2,6&#x27;))
+const orders = reader.finish()
+const clients = table.fromRows([[&#x27;customer&#x27;,&#x27;name&#x27;],[&#x27;7&#x27;,&#x27;A&#x27;],[&#x27;7&#x27;,&#x27;B&#x27;]])
+console.log([...orders.join(clients, &#x27;customer&#x27;, {how:&#x27;left&#x27;})])
+// [0, 0, 0, 1, 1, -1]</code></pre>
+<a href="https://github.com/Bloodstride-Labs/bloodframe#readme">Read the source guide ↗</a></section>
 <section id="advanced"><h2>Rank records and keep their original IDs</h2><p>Stable sorting returns row IDs. Apply those IDs to every column with gather. Ties keep source order, and missing values can go first or last independently of sort direction. Try the order selector above the live preview.</p>
 <pre><code>const values = Int32Array.of(7, 99, 7, 0)
 const present = Uint8Array.of(1, 0, 1, 1)

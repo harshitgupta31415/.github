@@ -23,6 +23,13 @@ for await (const issue of client.issues(&#x27;Bloodstride-Labs&#x27;, &#x27;bloo
   console.log(issue.number, issue.title)
 }</code></pre>
 <aside><strong>Expected result</strong><p>The first line identifies Bloodstride-Labs/bloodframe. Issue numbers and titles follow when the query matches. An empty result is valid.</p></aside></section>
+<section id="production"><h2>Revalidate a dashboard with ETags</h2><p>Enable conditional requests on a single client for the initial report and each refresh. Every page still counts toward the request budget. A 304 can reuse previously validated records. Separate clients keep their own snapshots. Clear the cache at the end of a session.</p>
+<pre><code>repos = [&quot;Bloodstride-Labs/mathstride&quot;, &quot;Bloodstride-Labs/bloodframe&quot;]
+first = client.contributor_report(repos, conditional=True)
+refresh = client.contributor_report(repos, conditional=True)
+print(refresh[&quot;coverage&quot;], refresh[&quot;truncated&quot;])
+client.clear_contributor_cache()</code></pre>
+<a href="https://github.com/Bloodstride-Labs/forgestride#readme">Read the source guide ↗</a></section>
 <section id="advanced"><h2>Budget requests across repositories</h2><p>Use the Python client from the current checkout. Accounts are grouped by numeric ID. Anonymous contributions stay separate. Check coverage before interpreting totals because the request budget may skip later repositories. The matching Node method is contributorReport with requestBudget and maxPages options.</p>
 <pre><code>repos = [&quot;Bloodstride-Labs/mathstride&quot;, &quot;Bloodstride-Labs/bloodframe&quot;]
 report = client.contributor_report(repos, request_budget=6, max_pages=4)
