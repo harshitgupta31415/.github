@@ -15,6 +15,10 @@ console.log([...api.merge(spans).ranges]) // [0, 7, 10, 13]
 console.log([...api.gaps(spans).ranges]) // [7, 10]
 console.log(api.merge(spans).covered) // 10</code></pre>
 <aside><strong>Expected result</strong><p>The first two incidents combine into [0, 7). The last covers [10, 13). That gives 10 minutes of downtime and one three-minute gap.</p></aside></section>
+<section id="workflow"><h2>Calculate downtime inside a reporting period</h2><p>Clip outage reports to a fixed window and include idle time at the start and end. The Blood kernel measures the union so overlapping events count once. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/analyze.mjs examples/input.json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/spanstride#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>
+
 <section><h2>Input rules</h2><p>Use an Int32Array of alternating start and end coordinates, sorted by start. Each interval includes its start and excludes its end. Keep the same unit throughout. Use relative ticks for long timestamps. Validate the bounds before converting to Int32Array.</p><p>merge combines overlapping and touching intervals. gaps returns only the uncovered ranges between the first start and final end. Both return fresh ranges and the same totals for covered, uncovered and longestGap. Empty input produces empty ranges and zero totals. Reversed, empty, unsorted or incomplete intervals are rejected.</p><p>The JavaScript adapter throws on invalid input and limits temporary memory to 128 MiB per call. The browser demo processes up to 500 lines locally.</p>
 <p>Using both libraries together? Parse the clock readings first, subtract a common origin and verify each relative tick fits a signed 32-bit integer before constructing the interval array.</p><a href="/docs/timestride/">See the Timestride guide →</a></section>
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=spanstride">Contribute to Spanstride →</a></footer></main></body></html>

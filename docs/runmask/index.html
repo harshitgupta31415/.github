@@ -18,6 +18,10 @@ console.log(lib.area(a, 2, 3))        // 3
 console.log([...lib.decode(a, 2, 3)]) // [1, 0, 0, 1, 1, 0]
 console.log([...lib.overlap(a, b, 2, 3)]) // [1, 4]</code></pre><p><a href="https://github.com/Bloodstride-Labs/runmask/blob/main/docs/COCO.md">COCO format reference →</a></p>
 <aside><strong>Expected result</strong><p>The first mask encodes to [0, 2, 1, 1, 2]. The initial zero indicates that the first pixel belongs to the foreground.</p></aside></section>
+<section id="workflow"><h2>Audit COCO runs and compare prediction masks by image</h2><p>Compare matching binary annotations without decoding full bitmaps. Report area, bounds, intersection, union, IoU and Dice for each named pair. Accept compressed COCO strings or explicit run arrays. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/audit.mjs examples/input.json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/runmask#readme">Usage and input limits ↗</a> </section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=runmask">Contribute to Runmask →</a></footer>
 </main></body></html>

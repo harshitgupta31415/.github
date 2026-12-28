@@ -22,6 +22,10 @@ assert idx.query([7], [20], allow_exact_matches=False, tolerance=5).tolist() == 
 for offset, rows in idx.chunks([7, 3, 7], [15, 9, 41], size=2):
     print(offset, rows)  # 0 [2 1], then 2 [0]</code></pre>
 <aside><strong>Expected result</strong><p>The first query returns [4, 1, -1]. The last station has no match. Check for -1 before indexing a Python array.</p></aside></section>
+<section id="workflow"><h2>Attach the last known reading to each event</h2><p>Join a time-ordered or unsorted measurement history to event records by group and timestamp. The Blood index resolves source row IDs. Each result preserves the original event and matched payload, including explicit misses. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/join.mjs examples/input.json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/windowjoin#readme">Usage and input limits ↗</a> </section>
+
 <section><h2>One million rows, 1,024 probes</h2><p class="figures">Windowjoin · 11.62 ms <span>vs</span> Polars · 16.57 ms</p><p>Median first call including setup for a uniform initial sweep. pandas took 28.47 ms. Repeated probes have a different cost. Results vary by input and machine.</p><a href="https://windowjoin.vercel.app/#cost">All measured cases and alternatives →</a></section>
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=windowjoin">Contribute to Windowjoin →</a></footer>
 </main></body></html>

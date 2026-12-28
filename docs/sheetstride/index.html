@@ -13,6 +13,10 @@ const lib = await createSheetstride(await readFile(&#x27;./web/sheetstride.wasm&
 const file = lib.write(&quot;Item\tUnits\tPrice\nTea\t12\t4.50\nCoffee\t8\t7.25\nCocoa\t5\t6&quot;)
 await writeFile(&#x27;example.xlsx&#x27;, file)</code></pre>
 <aside><strong>Expected result</strong><p>Open example.xlsx. Check the Item, Units and Price headers and the three product rows.</p></aside></section>
+<section id="workflow"><h2>Export JSON records as a filterable Excel workbook</h2><p>Convert a JSON array or grouped Bloodframe output into an XLSX table. The first record defines column order. Later records are aligned by name even when their properties arrive in a different order. Run this from the current repository root with Node.js 22 or newer. Use a new output filename.</p>
+<pre><code>node tools/report.mjs examples/input.json report.xlsx</code></pre>
+<a href="https://github.com/Bloodstride-Labs/sheetstride#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=sheetstride">Contribute to Sheetstride →</a></footer>
 </main></body></html>

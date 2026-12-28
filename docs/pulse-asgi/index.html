@@ -15,6 +15,10 @@ async def hello(name: str):
     return {&quot;hello&quot;: name}</code></pre><h3>Start the server</h3><pre><code>pulse-asgi main:app --host 127.0.0.1 --port 8000</code></pre><h3>Test from a second terminal</h3><pre><code>curl --fail http://127.0.0.1:8000/hello/world
 # {&quot;hello&quot;:&quot;world&quot;}</code></pre>
 <aside><strong>Expected result</strong><p>Request /hello/world from a second terminal. Expect HTTP 200 and {"hello":"world"}. Press Ctrl+C in the first terminal to stop.</p></aside></section>
+<section id="workflow"><h2>Inspect server settings before launch</h2><p>Use a current source checkout for this command. The earlier release wheel above predates the option. Check the effective port, timeouts and body limits without importing the target app or starting a server. The two workers have a nominal total connection limit of 256.</p>
+<pre><code>python -m pulse_asgi main:app --check-config --workers 2 --limit 128</code></pre>
+<a href="https://github.com/Bloodstride-Labs/pulse-asgi#readme">Usage and input limits ↗</a> </section>
+
 <section><h2>FastAPI on one GitHub runner</h2><p class="figures">Pulse ASGI · 10,452.2 req/s <span>vs</span> Uvicorn · 8,194.4 req/s</p><p>Median throughput at 64 clients in six rounds with one worker. Median p99 was 18.744 ms for alpha 5 and 26.405 ms for Uvicorn. Results vary by input and machine.</p><a href="https://pulse-asgi.vercel.app/#benchmarks">All measured cases and alternatives →</a></section>
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=pulse-asgi">Contribute to Pulse ASGI →</a></footer>
 </main></body></html>

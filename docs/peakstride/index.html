@@ -16,6 +16,10 @@ const fine = lib.envelope(pcm, 2, 2)
 const coarse = lib.reduce(fine, 2, 2)
 console.log([...coarse]) // [-5n, 3n, 35n, 3n, -8n, 4n, 84n, 3n]</code></pre>
 <aside><strong>Expected result</strong><p>The first merged record has minimum -5, maximum 3, energy 35 and three samples. The other record has energy 84.</p></aside></section>
+<section id="workflow"><h2>Extract per-channel waveform peaks from PCM16 WAV files</h2><p>Build a JSON waveform index from a WAV file. Preserve the exact final frame count and energy for each channel so editors can display peaks without decoding the audio again. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/waveform.mjs examples/input.wav 2</code></pre>
+<a href="https://github.com/Bloodstride-Labs/peakstride#readme">Usage and input limits ↗</a> </section>
+
 <section><h2>10 seconds of mono PCM16</h2><p class="figures">Peakstride · 1,715 µs <span>vs</span> NumPy reshape · 3,532.5 µs</p><p>Median at 48 kHz with 64 frames per window on an Intel Core i5-13420H. NumPy reduceat took 6,704.4 µs. Results vary by input and machine.</p><a href="https://peakstride-two.vercel.app/#benchmarks">All measured cases and alternatives →</a></section>
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=peakstride">Contribute to Peakstride →</a></footer>
 </main></body></html>

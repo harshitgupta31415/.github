@@ -14,6 +14,10 @@ const doc = &#x27;{&quot;orders&quot;:[{&quot;id&quot;:9007199254740993}]}&#x27;
 console.log(lib.select(doc, &#x27;/orders/0/id&#x27;)) // &#x27;9007199254740993&#x27;
 console.log(lib.compact(&#x27;[ 1, &quot;a b&quot; ]&#x27;)) // &#x27;[1,&quot;a b&quot;]&#x27;</code></pre>
 <aside><strong>Expected result</strong><p>The ID is 9007199254740993. Compacting the array removes layout whitespace but preserves the space inside the string.</p></aside></section>
+<section id="workflow"><h2>Extract columns from newline-delimited JSON without rounding IDs</h2><p>Project nested log fields into a table of exact JSON tokens. Keep per-line diagnostics for invalid records and distinguish a missing path from an explicit null. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/project.mjs examples/input.ndjson /order/id /status</code></pre>
+<a href="https://github.com/Bloodstride-Labs/jsonstride#readme">Usage and input limits ↗</a> </section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=jsonstride">Contribute to Jsonstride →</a></footer>
 </main></body></html>

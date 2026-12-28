@@ -123,7 +123,7 @@ export async function createClient({token,source,fetch:transport=globalThis.fetc
     async *issues(o,r,query={},maxPages=20){
       for await(const item of list('issues')(o,r,query,maxPages))if(!item.pull_request)yield item
     },
-    pulls:list('pulls'), releases:list('releases'), commits:list('commits'),
+    contributors:list('contributors'), pulls:list('pulls'), releases:list('releases'), commits:list('commits'),
     createIssue:(o,r,body)=>request('POST',path(o,r,'issues'),{body}),
     comment:(o,r,i,text)=>request('POST',path(o,r,'issues',i,'comments'),{body:{body:text}})
   }

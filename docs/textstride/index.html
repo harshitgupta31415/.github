@@ -13,6 +13,10 @@ const lib = await createTextstride(await readFile(&#x27;./web/textstride.wasm&#x
 console.log(lib.distance(&#x27;kitten&#x27;,&#x27;sitting&#x27;)) // 3
 console.log(lib.rank(&#x27;cat&#x27;,[&#x27;cart&#x27;,&#x27;cat&#x27;,&#x27;kitten&#x27;],1))</code></pre>
 <aside><strong>Expected result</strong><p>The distance from kitten to sitting is 3. With a cutoff of 1, cat comes before cart and kitten is excluded.</p></aside></section>
+<section id="workflow"><h2>Reconcile imported labels against a canonical catalog</h2><p>Produce an audit of exact matches, unique spelling suggestions, ambiguous ties and unmatched labels. Keep the original text and catalog indexes so a reviewer can check suggestions before importing. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/reconcile.mjs examples/input.json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/textstride#readme">Usage and input limits ↗</a> </section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=textstride">Contribute to Textstride →</a></footer>
 </main></body></html>

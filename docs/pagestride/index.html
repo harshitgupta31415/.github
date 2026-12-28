@@ -13,6 +13,10 @@ const lib = await createPagestride(await readFile(&#x27;./web/pagestride.wasm&#x
 const file = lib.write(&quot;# Field report\nStation A recorded 24 readings.\nStation B recorded 16 readings.\n\n# Next steps\nReview (and archive) the observations.&quot;)
 await writeFile(&#x27;example.pdf&#x27;, file)</code></pre>
 <aside><strong>Expected result</strong><p>Open example.pdf and check the Field report and Next steps headings. Parentheses in the text should remain visible.</p></aside></section>
+<section id="workflow"><h2>Paginate a printable table from JSON records</h2><p>Print a JSON array or a Bloodframe group report as a fixed-width A4 table. Align columns across pages and repeat the report title and headers every 43 records. Run this from the current repository root with Node.js 22 or newer. Use a new output filename.</p>
+<pre><code>node tools/report.mjs examples/input.json report.pdf</code></pre>
+<a href="https://github.com/Bloodstride-Labs/pagestride#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=pagestride">Contribute to Pagestride →</a></footer>
 </main></body></html>

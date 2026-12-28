@@ -13,6 +13,10 @@ const lib = await createDocstride(await readFile(&#x27;./web/docstride.wasm&#x27
 const file = lib.write(&quot;# Weekly report\nOrders shipped from two regions.\nRegion\tOrders\nEast\t24\nWest\t16\n---\n# Notes\nCheck stock on Friday.&quot;)
 await writeFile(&#x27;example.docx&#x27;, file)</code></pre>
 <aside><strong>Expected result</strong><p>Open example.docx. The report contains a regional orders table and a Notes heading on the next page.</p></aside></section>
+<section id="workflow"><h2>Generate an editable Word report from structured records</h2><p>Turn a JSON array or Bloodframe group report into an editable Word table with a record count and repeating column headings. The optional title is plain text. Run this from the current repository root with Node.js 22 or newer. Use a new output filename.</p>
+<pre><code>node tools/report.mjs examples/input.json report.docx</code></pre>
+<a href="https://github.com/Bloodstride-Labs/docstride#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=docstride">Contribute to Docstride →</a></footer>
 </main></body></html>

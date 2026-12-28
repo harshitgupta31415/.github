@@ -23,6 +23,11 @@ for await (const issue of client.issues(&#x27;Bloodstride-Labs&#x27;, &#x27;bloo
   console.log(issue.number, issue.title)
 }</code></pre>
 <aside><strong>Expected result</strong><p>The first line identifies Bloodstride-Labs/bloodframe. Issue numbers and titles follow when the query matches. An empty result is valid.</p></aside></section>
+<section id="workflow"><h2>List repository contributors</h2><p>Use the current source checkout and the Python client above. Include anonymous entries without displaying email addresses. The page budget also applies to the Node and TypeScript clients.</p>
+<pre><code>for person in client.contributors(&quot;Bloodstride-Labs&quot;, &quot;bloodframe&quot;, {&quot;anon&quot;: 1}, max_pages=2):
+    print(person.get(&quot;login&quot;) or &quot;Anonymous&quot;, person[&quot;contributions&quot;])</code></pre>
+<a href="https://github.com/Bloodstride-Labs/forgestride#readme">Usage and input limits ↗</a> </section>
+
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=forgestride">Contribute to Forgestride →</a></footer>
 </main></body></html>

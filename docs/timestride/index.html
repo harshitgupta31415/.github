@@ -15,6 +15,10 @@ console.log(event) // { epochMs: 0, offsetMinutes: 330 }
 console.log([...api.bucket(BigInt64Array.of(-1n, 0n, 61000n), 60000)])
 // [-60000n, 0n, 60000n]</code></pre>
 <aside><strong>Expected result</strong><p>The two local clock readings 05:30 at +05:30 and midnight UTC refer to epoch zero. The instant one millisecond before midnight belongs to the preceding minute, starting at −60000 ms.</p></aside></section>
+<section id="workflow"><h2>Normalize timestamped outages for interval reporting</h2><p>Convert incident start and end times with different UTC offsets into a shared relative millisecond timeline. The JSON output feeds the Spanstride downtime command directly. Run this from the current repository root with Node.js 22 or newer.</p>
+<pre><code>node tools/analyze.mjs examples/input.json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/timestride#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>
+
 <section><h2>Input rules</h2><p>Use YYYY-MM-DDTHH:mm:ss with an optional one to three decimal digits after a dot, followed by Z or a signed HH:mm offset. Years 0001–9999 use the Gregorian calendar. Lowercase separators, leap seconds, unknown -00:00 offsets and named time zones are rejected. Offset hours are 00–23 and minutes 00–59.</p><p>parse returns epochMs and signed offsetMinutes. bucket takes a BigInt64Array of milliseconds in [−62200000000000, 254000000000000] and a positive integer width up to 86400000 ms. It returns a fresh BigInt64Array of UTC-aligned start times. Times before 1970 round toward the earlier bucket.</p><p>The JavaScript adapter throws on invalid input and limits temporary memory to 128 MiB per call. The browser demo processes up to 500 lines locally.</p>
 <p>Using both libraries together? Parse the clock readings first, subtract a common origin and verify each relative tick fits a signed 32-bit integer before constructing the interval array.</p><a href="/docs/spanstride/">See the Spanstride guide →</a></section>
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=timestride">Contribute to Timestride →</a></footer></main></body></html>

@@ -63,6 +63,12 @@ export async function createMathstride(source = new URL('./mathstride.wasm', imp
       })
       return {covariance,correlation:constant ? null : r}
     },
+    errors(actual,predicted) {
+      validate(actual); validate(predicted)
+      const [mae,rmse,bias]=call([actual,predicted],Float64Array,3,
+        (args,p,n)=>checked(e.mt_errors(...args,p,n),3))
+      return {mae,rmse,bias}
+    },
     fit(x,y) {
       validate(x); validate(y)
       const [slope,intercept] = call([x,y],Float64Array,2,(args,p,n)=>checked(e.mt_fit(...args,p,n),2))

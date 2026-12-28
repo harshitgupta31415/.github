@@ -28,5 +28,17 @@ export async function createSpanstride(source = new URL('./spanstride.wasm', imp
         covered:Number(covered),uncovered:Number(uncovered),longestGap:Number(longestGap)}
     })
   }
-  return {merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
+  function report(pairs,start,end) {
+    if(!(pairs instanceof Int32Array))throw TypeError('Expected Int32Array')
+    if(![start,end].every(x=>Number.isInteger(x)&&x>=-2147483648&&x<=2147483647)||pairs.length%2)
+      throw RangeError('Expected int32 bounds and complete intervals')
+    return withMemory(pairs.byteLength+24,p=>{
+      new Int32Array(e.memory.buffer,p,pairs.length).set(pairs)
+      const out=p+pairs.byteLength
+      if(e.ss_report(p,pairs.length,start,end,out,3)!==1)throw RangeError('Invalid interval or window')
+      const [covered,uncovered,longestGap]=Array.from(new BigInt64Array(e.memory.buffer,out,3),Number)
+      return {covered,uncovered,longestGap}
+    })
+  }
+  return {report,merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
 }
