@@ -19,6 +19,16 @@ const groups = table.group(Uint32Array.of(0, 0, 1), v, rows, 2)
 console.log([...groups]) // 1n, 3n, 3n, 3n, 1n, 4n, 4n, 4n
 console.log([...table.rolling(v, 3, valid)]) // 3n, 1n, 3n, 1n, 7n, 2n</code></pre>
 <aside><strong>Expected result</strong><p>Rows 0 and 2 survive the filter. Gathering these IDs returns 3 and 4 in that order. Repeating an ID repeats its value and validity byte. The last rolling window has sum 7 and count 2, so its mean is 3.5.</p></aside></section>
+<section id="operations"><h2>Audit duplicate orders</h2><p>Each order has a numeric event ID, region and integer amount. The cleaner chooses a duplicate policy before rejecting incomplete records. This prevents an old amount from silently replacing a later correction. The sample retains rows 1, 2 and 3 under the default policy. Download the accepted and rejected CSV files to trace every row.</p>
+<pre><code>event,region,amount
+9,East,80
+4,&quot;West, HQ&quot;,0
+9,East,45
+2,East,-5
+5,&quot;West, HQ&quot;,20
+5,&quot;West, HQ&quot;,
+,East,3</code></pre>
+<a href="https://bloodframe.vercel.app/workbench/?mode=orders">Clean the sample orders →</a></section>
 <section id="production"><h2>Join a CSV file to a customer table</h2><p>Use the table instance from the quickstart. The streaming reader retains field and quote state across chunks. It buffers rows for type inference. The limit is 16 MiB and 500,000 fields. Each pair contains the original row positions. A right ID of −1 is a miss.</p>
 <pre><code>const reader = table.csvReader({types: {customer: &#x27;int32&#x27;}})
 reader.push(new TextEncoder().encode(&#x27;customer,amount\n7,9\n2,6&#x27;))

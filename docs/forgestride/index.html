@@ -24,6 +24,12 @@ for await (const issue of client.issues(&#x27;Bloodstride-Labs&#x27;, &#x27;bloo
   console.log(issue.number, issue.title)
 }</code></pre>
 <aside><strong>Expected result</strong><p>The first line identifies Bloodstride-Labs/bloodframe. Issue numbers and titles follow when the query matches. An empty result is valid.</p></aside></section>
+<section id="operations"><h2>Bound retry delays for reads</h2><p>The opt-in GET helper caps total attempts and cumulative sleep. The normal transport timeout is separate. Client writes remain single-attempt. Cache the first body as well as the ETag, because a 304 does not contain the replacement data.</p>
+<pre><code>path = [&quot;repos&quot;, &quot;Bloodstride-Labs&quot;, &quot;bloodframe&quot;]
+initial = client.get_with_retry(path, max_attempts=2)
+fresh = client.get_with_retry(path, etag=initial.etag, max_wait_seconds=5)
+data = initial.data if fresh.status == 304 else fresh.data</code></pre>
+<a href="https://github.com/Bloodstride-Labs/forgestride#retry-a-conditional-read-without-replaying-writes">Compare Python and JavaScript →</a></section>
 <section id="production"><h2>Revalidate a dashboard with ETags</h2><p>Enable conditional requests on a single client for the initial report and each refresh. Every page still counts toward the request budget. A 304 can reuse previously validated records. Separate clients keep their own snapshots. Clear the cache at the end of a session.</p>
 <pre><code>repos = [&quot;Bloodstride-Labs/mathstride&quot;, &quot;Bloodstride-Labs/bloodframe&quot;]
 first = client.contributor_report(repos, conditional=True)

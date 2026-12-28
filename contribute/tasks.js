@@ -20,13 +20,14 @@
           (level.value !== '' && level.value !== data.level)
         if (!task.hidden) visible++
       }
-      group.hidden = visible === 0
+      const empty = group.querySelector('[data-empty]')
+      group.hidden = visible === 0 && !(empty && group.dataset.project === project.value)
       count += visible
     }
     const label = count ? count + (count === 1 ? ' task' : ' tasks') : 'No matches. Try resetting the filters.'
     const status = !checked ? 'Checking availability…' :
       failed ? 'Check availability on GitHub.' : 'Open and unassigned on GitHub.'
-    byId('result').textContent = label + ' · ' + status
+    byId('result').textContent = count ? label + ' · ' + status : label
   }
 
   function change() {

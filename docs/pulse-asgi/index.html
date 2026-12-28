@@ -16,6 +16,9 @@ async def hello(name: str):
     return {&quot;hello&quot;: name}</code></pre><h3>Start the server</h3><pre><code>pulse-asgi main:app --host 127.0.0.1 --port 8000</code></pre><h3>Test from a second terminal</h3><pre><code>curl --fail http://127.0.0.1:8000/hello/world
 # {&quot;hello&quot;:&quot;world&quot;}</code></pre>
 <aside><strong>Expected result</strong><p>Request /hello/world from a second terminal. Expect HTTP 200 and {"hello":"world"}. Press Ctrl+C in the first terminal to stop.</p></aside></section>
+<section id="operations"><h2>Probe the current worker pool</h2><p>Use a current Linux build and the actual child PIDs from your process manager. Require at least two workers to become ready within ten seconds. The result includes ready and unready PIDs. Exit 0 means the threshold was reached, 1 means below threshold and 2 indicates invalid arguments. Refresh the PID list after replacement.</p>
+<pre><code>python -m pulse_asgi.readiness ./pulse-ready 1201 1202 1203 --minimum 2 --wait 10 --json</code></pre>
+<a href="https://github.com/Bloodstride-Labs/pulse-asgi/blob/harshitgupta31415/implement-pulse/docs/operations.md#probe-a-worker-pool-during-a-rollout">Read the rollout guide →</a></section>
 <section id="production"><h2>Monitor a draining worker</h2><p>On Linux, use the current source build. The worker holds a private lock after startup and releases it before closing its listener. Probe the lock with the numeric worker PID from a second terminal. Checking file existence alone cannot distinguish stale markers left by a crash.</p>
 <pre><code>mkdir -m 700 ./pulse-ready
 pulse-asgi main:app --ready-dir ./pulse-ready --grace 20
