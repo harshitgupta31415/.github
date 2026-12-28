@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/maskstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Maskstride / Guide</p><h1>Score a segmentation prediction</h1><p class="lead">Measure agreement between a prediction and a reference mask. Intersection over union divides shared foreground by all foreground pixels in either mask.</p>
 <nav><a href="https://maskstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/maskstride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Measure objects in a photo</h2><p>Separate foreground from background, inspect each detected object and download a binary PNG mask with a JSON measurement table.</p><p>Use a PNG, JPEG or WebP up to four megapixels and 16 MiB. Bright or dark pixels can form the foreground. The area filter affects the table only.</p><a href="https://maskstride.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Use matching dimensions and threshold probability maps first. The JavaScript example covers overlap. Use the Python package for camera and video workflows.</p><h3>Use Node.js 22 or newer</h3><pre><code>npm install maskstride@0.3.0</code></pre><h3>Save as example.mjs and run node example.mjs</h3><pre><code>import { load } from &quot;maskstride&quot;;
 
 const overlap = await load();

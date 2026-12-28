@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/forgestride">GitHub ↗</a></header>
 <main><p class="eyebrow">Forgestride / Guide</p><h1>Find open starter issues</h1><p class="lead">Build a contribution dashboard with the GitHub REST API. The client follows pagination links and returns the remaining request budget.</p>
 <nav><a href="https://forgestride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/forgestride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Compare GitHub contributors</h2><p>Combine account totals across public repositories and see exactly which repositories your request budget covered.</p><p>The initial preview uses simulated data. Run explicitly to query GitHub without credentials. Use one public owner/repository per line, up to ten.</p><a href="https://forgestride.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Public requests can hit GitHub’s rate limit. Check the remaining budget before requesting another page. Keep credentials out of browser code.</p><h3>Use a Python virtual environment</h3><pre><code>git clone https://github.com/Bloodstride-Labs/forgestride.git
 cd forgestride
 python -m pip install .</code></pre><h3>Save as example.py and run python example.py</h3><pre><code>from forgestride import Client

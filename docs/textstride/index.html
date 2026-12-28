@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/textstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Textstride / Guide</p><h1>Suggest a label correction</h1><p class="lead">Rank a short list of labels by edit distance. A cutoff keeps distant suggestions out of the result.</p>
 <nav><a href="https://textstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/textstride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Reconcile product labels</h2><p>Compare imported names with your approved catalog. Flag ties for human review and export a decision queue without changing the original text.</p><p>Use one label per line. Matching normalizes case, spaces and Unicode. Up to 250,000 label comparisons.</p><a href="https://textstride.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>The comparison measures spelling. Normalize case and Unicode consistently before matching if your application treats variants as identical.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/textstride.git
 cd textstride
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;

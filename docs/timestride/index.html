@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/timestride">GitHub ↗</a></header>
 <main><p class="eyebrow">Timestride / Guide</p><h1>Align events across time zones</h1><p class="lead">A deployment log from India and a server log from UTC can refer to the same second. Convert the explicit offsets before counting incidents per minute.</p>
 <nav><a href="/timestride/#demo">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/timestride#native-interface">C API ↗</a></nav>
+<section id="workbench"><h2>Compare event traffic in UTC</h2><p>Group event timestamps by minute, hour or day. Find the busiest bucket and export the counts alongside the normalized event times.</p><p>Enter one timestamp per line with an explicit offset or Z. Invalid lines are listed separately. Limit 1 MiB and 50,000 events.</p><a href="https://bloodstride-labs.vercel.app/timestride/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/timestride.git
 cd timestride
 node tests/check.mjs</code></pre><h3>Save as example.mjs and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;

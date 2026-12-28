@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/peakstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Peakstride / Guide</p><h1>Draw a waveform preview</h1><p class="lead">Summarize interleaved PCM16 samples for each channel. Merge neighboring windows when the user zooms out of an audio timeline.</p>
 <nav><a href="https://peakstride-two.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/peakstride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Index a WAV recording</h2><p>Preview a channel’s waveform, find loud peaks and export exact window records for every channel.</p><p>Choose an uncompressed little-endian PCM16 WAV up to 16 MiB. The preview uses a synthetic test signal until you choose a file.</p><a href="https://peakstride-two.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Each record stores four integers. Divide total energy by total sample count before taking the square root for RMS. Short windows need their true count.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/peakstride.git
 cd peakstride
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import { readFile } from &#x27;node:fs/promises&#x27;

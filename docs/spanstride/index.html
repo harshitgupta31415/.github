@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/spanstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Spanstride / Guide</p><h1>Measure downtime without double counting</h1><p class="lead">Two monitors may flag the same outage. Treat each incident as a half-open interval and merge overlapping reports before adding durations.</p>
 <nav><a href="/spanstride/#demo">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/spanstride#native-interface">C API ↗</a></nav>
+<section id="workbench"><h2>Check an uptime target</h2><p>Merge overlapping incidents and compare downtime against a service-level target for a fixed period. Download the merged outages and remaining error budget.</p><p>Enter a start and end time in whole ticks on each line, separated by a comma. Use one unit throughout. Outages are clipped to the reporting window. Leave the list empty for no outages.</p><a href="https://bloodstride-labs.vercel.app/spanstride/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/spanstride.git
 cd spanstride
 node tests/check.mjs</code></pre><h3>Save as example.mjs and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;

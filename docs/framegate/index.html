@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/framegate">GitHub ↗</a></header>
 <main><p class="eyebrow">Framegate / Guide</p><h1>Find a changed region</h1><p class="lead">Compare two video frames before sending a crop to an expensive model. The bounding rectangle tells you which region to process.</p>
 <nav><a href="https://framegate.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/framegate#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Compare two images</h2><p>Inspect the bounding box of a changed region and download a marked image or the exact pixel counts.</p><p>Load two PNG, JPEG or WebP images of equal dimensions. The threshold is strict. Alpha is ignored. Limit 16 MiB and four megapixels per input.</p><a href="https://framegate.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Use the same dimensions and channel layout for both frames. The Python example needs standard CPython 3.11+ and NumPy 2.x on x64.</p><h3>Use a Python virtual environment and choose the command for your OS</h3><pre><code># Windows x64, standard CPython 3.11+
 python -m pip install https://github.com/Bloodstride-Labs/framegate/releases/download/v0.1.5/framegate-0.1.5-cp311-abi3-win_amd64.whl
 

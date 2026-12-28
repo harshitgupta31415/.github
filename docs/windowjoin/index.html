@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/windowjoin">GitHub ↗</a></header>
 <main><p class="eyebrow">Windowjoin / Guide</p><h1>Match events to sensor readings</h1><p class="lead">Index a station history once and look up the latest reading at each event time. Reuse that index for the next batch.</p>
 <nav><a href="https://windowjoin.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/windowjoin#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Match events to readings</h2><p>Attach readings from the same station, inspect the age of each result and see why a probe missed.</p><p>Use a JSON object with history and events arrays. Each row needs a string group and an integer time in the same unit. Age is event time minus reading time. Limit 1 MiB.</p><a href="https://windowjoin.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Use 64-bit Python 3.10+ and an x86-64-v3 CPU. Rebuild the index after changing the history.</p><h3>Use a Python virtual environment and choose the command for your OS</h3><pre><code># Windows
 python -m pip install https://github.com/Bloodstride-Labs/windowjoin/releases/download/v0.6.0/windowjoin-0.6.0-py3-none-win_amd64.whl
 

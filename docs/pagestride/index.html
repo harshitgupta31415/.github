@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/pagestride">GitHub ↗</a></header>
 <main><p class="eyebrow">Pagestride / Guide</p><h1>Generate a printable field report</h1><p class="lead">Turn text into a paginated A4 PDF for distribution. Use headings to separate observations from follow-up actions.</p>
 <nav><a href="https://pagestride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/pagestride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Print a compact PDF table</h2><p>Choose columns and sort rows before producing an A4 PDF with repeating headings and page numbers.</p><p>Use a JSON array with consistent fields. Select fields by name, one per line. Use printable ASCII. Wide tables are rejected. Up to 16 columns.</p><a href="https://pagestride.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Use this for text reports with a fixed layout. Choose Docstride when the recipient needs to edit the document.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/pagestride.git
 cd pagestride
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile, writeFile} from &#x27;node:fs/promises&#x27;

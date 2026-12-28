@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/csvstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Csvstride / Guide</p><h1>Import a quoted address</h1><p class="lead">Read a CSV export without splitting quoted commas or losing leading zeros from identifiers. Switch delimiters for pipe-separated files.</p>
 <nav><a href="https://csvstride.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/csvstride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Clean a table export</h2><p>Choose and reorder fields, filter on a literal value, then export a new delimited table or a JSON records file.</p><p>Enter unique headers. Leave the column list blank to keep all fields. Delimited exports are quoted, but spreadsheet formulas remain literal input. Use trusted data. Limit 1 MiB.</p><a href="https://csvstride.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Strict mode rejects ragged rows. Keyed records need unique nonempty headers. Limit input to 4 MiB and 500,000 cells.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/csvstride.git
 cd csvstride
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;

@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/runmask">GitHub ↗</a></header>
 <main><p class="eyebrow">Runmask / Guide</p><h1>Decode a COCO annotation</h1><p class="lead">Store a binary segmentation as alternating background and foreground runs. Compare masks without passing large pixel arrays between stages.</p>
 <nav><a href="https://runmask.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/runmask#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Audit segmentation quality</h2><p>Find the weakest mask pairs and compare pixel-weighted overlap with per-image scores. Export the full audit, including pairs with no foreground.</p><p>Use a JSON array with a unique id, size [height, width], reference and prediction. Counts can be COCO strings or arrays. Empty pairs are excluded from the mean. Limit 1 MiB.</p><a href="https://runmask.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>COCO scans columns first. Check height and width and verify that all run lengths sum to their product before decoding.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/runmask.git
 cd runmask
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import { readFile } from &#x27;node:fs/promises&#x27;

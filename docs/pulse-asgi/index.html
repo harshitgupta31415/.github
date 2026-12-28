@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi">GitHub ↗</a></header>
 <main><p class="eyebrow">Pulse ASGI / Guide</p><h1>Serve a FastAPI route</h1><p class="lead">Run a local HTTP service that returns JSON from a Python handler. Pulse manages connections and schedules the ASGI application.</p>
 <nav><a href="https://pulse-asgi.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Inspect request latency</h2><p>Open a Pulse access log to find slow workers, error responses and disconnected clients. Download a per-worker summary without the raw request data.</p><p>Paste JSON Lines from --access-log-json. Plain server messages are counted separately. Latencies use nearest-rank percentiles. Input limit 1 MiB.</p><a href="https://pulse-asgi.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>This alpha example needs Linux x86-64, glibc 2.34+ and CPython 3.12. Bind to loopback while testing.</p><h3>Use a Python virtual environment</h3><pre><code>python -m pip install --upgrade https://github.com/Bloodstride-Labs/pulse-asgi/releases/download/v0.1.0a5/pulse_asgi-0.1.0a5-cp312-cp312-manylinux_2_34_x86_64.whl
 python -m pip install fastapi</code></pre><h3>Save as main.py</h3><pre><code>from fastapi import FastAPI
 

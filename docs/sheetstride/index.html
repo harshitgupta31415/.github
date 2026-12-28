@@ -5,6 +5,7 @@
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/sheetstride">GitHub ↗</a></header>
 <main><p class="eyebrow">Sheetstride / Guide</p><h1>Export inventory to Excel</h1><p class="lead">Convert tab-separated inventory rows into an XLSX workbook that a colleague can sort and filter.</p>
 <nav><a href="https://sheetstride-eta.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/sheetstride#readme">API &amp; setup ↗</a></nav>
+<section id="workbench"><h2>Design an Excel export</h2><p>Choose the columns and sort order for a filtered Excel table. Preview the data and keep a JSON copy of your selection.</p><p>Use a JSON array with consistent fields. Select fields by name, one per line. Use up to 26 columns. Short decimals become numbers. Leading-zero IDs remain text.</p><a href="https://sheetstride-eta.vercel.app/workbench/">Open workbench →</a></section>
 <section id="start"><h2>Try it locally</h2><p>Pass tab-separated cells. Check how numeric-looking values are imported before exporting codes that must retain leading zeros.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/sheetstride.git
 cd sheetstride
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {readFile, writeFile} from &#x27;node:fs/promises&#x27;
