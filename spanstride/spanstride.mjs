@@ -52,6 +52,27 @@ export async function createSpanstride(source = new URL('./spanstride.wasm', imp
       return new Int32Array(e.memory.buffer,p+4*n,2*used).slice()
     })
   }
-  return {intersection:(a,b)=>combine(a,b,0),subtract:(a,b)=>combine(a,b,1),
+
+  // Integer parts per million keep the target exact across all int32 endpoints.
+  function budgets(pairs,bounds,targetPpm){
+    if(!(bounds instanceof Int32Array)||bounds.length<2||
+      !Number.isInteger(targetPpm)||targetPpm<0||targetPpm>1000000)
+      throw TypeError('Expected period boundaries and integer target ppm')
+    const normalized=scan(pairs,0).ranges
+    let j=0
+    return Array.from({length:bounds.length-1},(_,i)=>{
+      const start=bounds[i],end=bounds[i+1]
+      if(end<=start)throw RangeError('Period boundaries must increase')
+      while(j<normalized.length&&normalized[j+1]<=start)j+=2
+      let k=j
+      while(k<normalized.length&&normalized[k]<end)k+=2
+      const {covered}=report(normalized.subarray(j,k),start,end)
+      const allowed=(end-start)*(1000000-targetPpm),used=covered*1000000
+      return {start,end,downtime:covered,allowedMicroticks:allowed,usedMicroticks:used,
+        remainingMicroticks:Math.max(0,allowed-used),overspentMicroticks:Math.max(0,used-allowed),
+        met:used<=allowed}
+    })
+  }
+  return {budgets,intersection:(a,b)=>combine(a,b,0),subtract:(a,b)=>combine(a,b,1),
     report,merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
 }

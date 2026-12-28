@@ -7,7 +7,8 @@ export function run(api,input){
   }]
   if(!Array.isArray(sections)||!sections.length||sections.length>1000)
     throw RangeError('Expected 1 to 1000 sections')
-  const output=[]
+  const configured=sections.some(s=>s?.layout!==undefined)
+  const geometry=[],output=[]
   let size=0
   function push(line) {
     size+=line.length+(output.length?1:0)
@@ -45,7 +46,17 @@ export function run(api,input){
     })
     if(section.pageBreakBefore!==undefined&&typeof section.pageBreakBefore!=='boolean')
       throw TypeError('Expected boolean pageBreakBefore')
-    if(index&&section.pageBreakBefore)push('---')
+    if(configured){
+      const layout=section.layout===undefined?{}:section.layout
+      if(!record(layout))throw TypeError('Expected layout object')
+      const {orientation='portrait',margin=1440,widths=[]}=layout
+      if(!['portrait','landscape'].includes(orientation)||!Number.isInteger(margin)||margin<0||margin>5000||
+         !Array.isArray(widths)||(widths.length&&widths.length!==keys.length)||
+         !Array.from(widths).every(w=>Number.isInteger(w)&&w>0&&w<=16838)||
+         widths.reduce((a,b)=>a+b,2*margin)>(orientation==='portrait'?11906:16838))
+        throw RangeError('Invalid printable area for section '+(index+1))
+      geometry.push(Number(orientation==='landscape'),margin,widths.length,...widths)
+    }else if(index&&section.pageBreakBefore)push('---')
     push('# '+cell(title,0))
     if(!multi)push('Records: '+rows.length)
     const paragraphs=section.paragraphs===undefined?[]:section.paragraphs
@@ -57,5 +68,5 @@ export function run(api,input){
     }
     for(const line of lines)push(line)
   }
-  return api.write(output.join('\n'))
+  return api.write(output.join('\n'),Uint32Array.from(geometry))
 }

@@ -40,15 +40,24 @@ export async function createLab(read=async url=>{
     if(!report.profile)return writer(report)
     const groups=report.details?report.details.map(({group,subgroup,count,sum,missing,zeros})=>
       ({group,subgroup,count,sum,missing,zeros})):report.groups
-    if(format==='xlsx')return writer({groups,types:report.details?{group:'text',subgroup:'text'}:{group:'text'}})
+    const summary={title:report.title,groups:report.groups}
+    const detail={title:'Breakdown',groups}
+    if(format==='xlsx'){
+      if(report.details)return writer({sheets:[
+        {name:'Summary',groups:report.groups,types:{group:'text'}},
+        {name:'Breakdown',groups,types:{group:'text',subgroup:'text'}}
+      ]})
+      return writer({groups,types:{group:'text'}})
+    }
     if(format==='docx'&&report.details)return writer({sections:[
-      {title:report.title,groups:report.groups},
-      {title:'Breakdown',pageBreakBefore:true,groups}
+      summary,{...detail,layout:{orientation:'landscape',margin:720}}
     ]})
     if(format==='pdf'){
-      const layout={group:{width:report.details?13:24}}
-      if(report.details)layout.subgroup={width:13}
-      return writer({title:report.title,groups,layout})
+      const overview={...summary,layout:{group:{width:20}}}
+      if(!report.details)return writer(overview)
+      return writer({sections:[overview,
+        {...detail,layout:{group:{width:12},subgroup:{width:12}}}
+      ]})
     }
     return writer(report)
   }
