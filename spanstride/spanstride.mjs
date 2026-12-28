@@ -40,5 +40,18 @@ export async function createSpanstride(source = new URL('./spanstride.wasm', imp
       return {covered,uncovered,longestGap}
     })
   }
-  return {report,merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
+
+  function combine(left,right,mode) {
+    const a=scan(left,0).ranges,b=scan(right,0).ranges
+    const n=a.length+b.length
+    return withMemory(Math.max(16,8*n),p=>{
+      new Int32Array(e.memory.buffer,p,a.length).set(a)
+      new Int32Array(e.memory.buffer,p+4*a.length,b.length).set(b)
+      const used=e.ss_combine(p,a.length,p+4*a.length,b.length,mode,p+4*n,n)
+      if(used<0)throw RangeError('Invalid normalized intervals')
+      return new Int32Array(e.memory.buffer,p+4*n,2*used).slice()
+    })
+  }
+  return {intersection:(a,b)=>combine(a,b,0),subtract:(a,b)=>combine(a,b,1),
+    report,merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
 }

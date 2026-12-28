@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release checks · Bloodstride Labs</title>
+<meta name="description" content="Independent checks on public data, document exports, video and live API clients across 17 Blood libraries.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
+<body><header><a href="/"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="/contribute/">Contribute ↗</a></header>
+<main><p class="eyebrow">Engineering / 28 December 2026</p><h1>Release checks</h1>
+<p class="lead">What we checked across 17 libraries, which results matched and where testing still needs to go. Each project links to the reviewed change and its CI runs.</p>
+<nav><a href="/workflows/">Try Report Lab ↗</a><a href="#inputs">Test inputs ↓</a><a href="/#measurements">Benchmarks ↗</a></nav>
+<aside><p>We installed 16 Node tarballs offline in separate clean projects and tested Pulse ASGI in Linux CI. These are source and build checks. Registry versions may differ. Before deploying, test your own inputs, operating system, memory limits and rollback procedure.</p></aside>
+<section><h2>Records and analytics</h2>
+<article id="csvstride"><h3><a href="https://github.com/Bloodstride-Labs/csvstride/pull/25">Csvstride ↗</a> · Validated imports</h3><p>Matched 1,827 weekly USGS event IDs to Python’s CSV reader. Tested invalid values and missing fields separately. <a href="/docs/csvstride/">Guide</a></p></article>
+<article id="bloodframe"><h3><a href="https://github.com/Bloodstride-Labs/bloodframe/pull/75">Bloodframe ↗</a> · Grouped totals</h3><p>Reconciled row counts and station totals across 21 network and event-type groups against Python. The CSV reader received 137-byte chunks. <a href="/docs/bloodframe/">Guide</a></p></article>
+<article id="mathstride"><h3><a href="https://github.com/Bloodstride-Labs/mathstride/pull/37">Mathstride ↗</a> · Reusable scalers</h3><p>Fit three features on 1,400 records and transformed all 1,827. Maximum absolute difference from NumPy was below 2 × 10⁻¹⁴. <a href="/docs/mathstride/">Guide</a></p></article>
+<article id="jsonstride"><h3><a href="https://github.com/Bloodstride-Labs/jsonstride/pull/24">Jsonstride ↗</a> · Streaming projections</h3><p>Matched 234 event IDs and timestamps from a daily GeoJSON snapshot converted to NDJSON in 137-byte chunks. <a href="/docs/jsonstride/">Guide</a></p></article>
+<article id="textstride"><h3><a href="https://github.com/Bloodstride-Labs/textstride/pull/24">Textstride ↗</a> · Reviewed aliases</h3><p>Replayed 81 controlled aliases derived from location names. This verifies saved mappings. Search relevance needs separate evaluation. <a href="/docs/textstride/">Guide</a></p></article>
+</section>
+<section><h2>Time and intervals</h2>
+<article id="timestride"><h3><a href="https://github.com/Bloodstride-Labs/timestride/pull/31">Timestride ↗</a> · Sparse histograms and sessions</h3><p>Matched 168 populated UTC hours and 285 sessions with a ten-minute idle threshold across the weekly feed. <a href="/docs/timestride/">Guide</a></p></article>
+<article id="spanstride"><h3><a href="https://github.com/Bloodstride-Labs/spanstride/pull/32">Spanstride ↗</a> · Overlap and exclusions</h3><p>Compared intersection and subtraction with per-second occupancy sets on 1,827 event windows and 300 generated schedules. <a href="/docs/spanstride/">Guide</a></p></article>
+<article id="windowjoin"><h3><a href="https://github.com/Bloodstride-Labs/windowjoin/pull/42">Windowjoin ↗</a> · Prepared batches</h3><p>Compared all three directions with a scalar lookup over 1,827 probes. Wasm memory size stayed constant across 1,000 repeated test batches. <a href="/docs/windowjoin/">Guide</a></p></article>
+</section>
+<section><h2>Documents</h2>
+<article id="sheetstride"><h3><a href="https://github.com/Bloodstride-Labs/sheetstride/pull/24">Sheetstride ↗</a> · Typed Excel cells</h3><p>Read back 1,827 rows with openpyxl. Separate fixtures covered numeric-looking IDs, blank cells and reordered fields. <a href="/docs/sheetstride/">Guide</a></p></article>
+<article id="docstride"><h3><a href="https://github.com/Bloodstride-Labs/docstride/pull/24">Docstride ↗</a> · Multi-section Word reports</h3><p>Read back 1,827 records with python-docx. Additional checks covered three distinct tables, escaped labels, blank values and a page break. <a href="/docs/docstride/">Guide</a></p></article>
+<article id="pagestride"><h3><a href="https://github.com/Bloodstride-Labs/pagestride/pull/25">Pagestride ↗</a> · PDF pagination</h3><p>Read 1,827 identifiers in order on 87 pages using pypdf. Checked 43 and 44 records and a wrapped row at the page boundary. <a href="/docs/pagestride/">Guide</a></p></article>
+</section>
+<section><h2>Vision and audio</h2>
+<article id="maskstride"><h3><a href="https://github.com/Bloodstride-Labs/maskstride/pull/42">Maskstride ↗</a> · Video completeness</h3><p>A fresh Windows wheel processed 795 frames of the OpenCV sample. Reopened the output and reconciled 14,601 lifecycle events. Physical camera behavior and tracking accuracy remain untested here. <a href="/docs/maskstride/">Guide</a></p></article>
+<article id="framegate"><h3><a href="https://github.com/Bloodstride-Labs/framegate/pull/42">Framegate ↗</a> · Motion events</h3><p>Matched changed-pixel counts and bounding boxes against OpenCV for 794 consecutive pairs at 320 × 240 grayscale. <a href="/docs/framegate/">Guide</a></p></article>
+<article id="runmask"><h3><a href="https://github.com/Bloodstride-Labs/runmask/pull/34">Runmask ↗</a> · Segmentation metrics</h3><p>NumPy matched intersections and unions for 20 threshold-derived mask pairs. This tests overlap arithmetic only. <a href="/docs/runmask/">Guide</a></p></article>
+<article id="peakstride"><h3><a href="https://github.com/Bloodstride-Labs/peakstride/pull/32">Peakstride ↗</a> · Buffered audio</h3><p>All 473 windows across 121,052 speech frames matched NumPy for extrema, energy and counts, including the final short window. <a href="/docs/peakstride/">Guide</a></p></article>
+</section>
+<section><h2>Web services</h2>
+<article id="forgestride"><h3><a href="https://github.com/Bloodstride-Labs/forgestride/pull/27">Forgestride ↗</a> · Release asset pagination</h3><p>Python and JavaScript reported the same six asset names and sizes for Maskstride v0.3.0 with three results per page. <a href="/docs/forgestride/">Guide</a></p></article>
+<article id="pulse-asgi"><h3><a href="https://github.com/Bloodstride-Labs/pulse-asgi/pull/50">Pulse ASGI ↗</a> · Multi-worker traffic</h3><p>The Linux loopback run verified 801,994 responses across four routes in 90 seconds using two workers and 32 clients. Deployment capacity depends on your network and workload. <a href="/docs/pulse-asgi/">Guide</a></p></article>
+</section>
+<section id="inputs"><h2>Test inputs</h2>
+<p>The <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php">USGS earthquake feeds</a> change over time. Rerunning with fresh inputs will give different counts. The hashes identify the exact snapshots tested.</p>
+<p>Media checks used the <a href="https://github.com/opencv/opencv/blob/4.x/samples/data/vtest.avi">OpenCV video sample</a> and a <a href="https://github.com/Uberi/speech_recognition/blob/master/tests/english.wav">SpeechRecognition test recording</a>. See the <a href="https://github.com/Bloodstride-Labs/pulse-asgi/actions/runs/52247792067">Linux traffic run</a> for server checks.</p>
+<details><summary>Input fingerprints (SHA-256)</summary><pre><code>Weekly CSV
+2aa432faab771be353cfdcfbc86c3350333b193a730355360661d58365b017bc
+Daily GeoJSON
+ae41664de3a137e8d35310ebe1970e5abde7ec2ac1f7507e65129d845c2296cc
+vtest.avi
+45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf
+english.wav
+a7c98ae0f53d5f4cd166483f807ebf9643a86e1e13da0c20b9d4f1c1f05a1d0a
+</code></pre></details></section></main><footer><a href="/#projects">All projects</a><a href="https://github.com/Bloodstride-Labs">GitHub ↗</a></footer></body></html>

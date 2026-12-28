@@ -3,19 +3,40 @@ export type Query = Record<string, Segment | null | undefined>
 export type Options = {query?:Query,body?:unknown,etag?:string,signal?:AbortSignal}
 export interface Result<T> {
  status:number; data:T; etag:string|null; remaining:string|null; reset:string|null;
- retryAfter:string|null; requestId:string|null; next:string|null
+ retryAfter:string|null; requestId:string|null; next:string|null; linkPresent:boolean; noStore:boolean
 }
 export interface Item {id:number; html_url:string; [key:string]:unknown}
 export interface Issue extends Item {number:number; title:string; state:string; body:string|null}
 export interface Repo extends Item {full_name:string; default_branch:string; stargazers_count:number}
 export interface Commit {sha:string; html_url:string; commit:{message:string}; [key:string]:unknown}
+export type Contributor = {contributions:number} & (
+  {login:string; id:number; html_url:string} |
+  {login?:undefined; name?:string; email?:string}
+)
 export interface Release extends Item {tag_name:string; name:string|null}
 export type List<T>=(owner:string,repo:string,query?:Query,maxPages?:number)=>AsyncGenerator<T>
+export interface ContributorReport {
+  accounts: Array<{id:number; contributions:number}>
+  anonymous: number
+  requests: number
+  coverage: Array<{repository:string; pages:number; truncated:boolean}>
+  truncated: boolean
+}
+export interface ReleaseAsset {
+  id:number; name:string; size:number; state:string; browser_download_url:string;
+  digest?:string|null; content_type:string; download_count:number
+}
 export interface Client {
+ release(o:string,r:string,tag?:string|null):Promise<Result<Release>>
+ releaseAssets(o:string,r:string,id:number,query?:Query,maxPages?:number):AsyncGenerator<ReleaseAsset>
+ getWithRetry<T=unknown>(path:Segment[],options?:{query?:Query;etag?:string;signal?:AbortSignal;maxAttempts?:number;maxWaitSeconds?:number}):Promise<Result<T|null>>
+ clearContributorCache():void
+ contributorReport(repositories:readonly string[],options?:{requestBudget?:number;maxPages?:number;conditional?:boolean;signal?:AbortSignal}):Promise<ContributorReport>
  request<T=unknown>(method:'GET'|'POST'|'PATCH'|'PUT'|'DELETE',path:Segment[],options?:Options):Promise<Result<T|null>>
  paginate<T=unknown>(path:Segment[],query?:Query,maxPages?:number):AsyncGenerator<T>
  repo(o:string,r:string):Promise<Result<Repo>>
  issue(o:string,r:string,i:number):Promise<Result<Issue>>
+ contributors:List<Contributor>
  issues:List<Issue>;pulls:List<Issue>;releases:List<Release>;commits:List<Commit>
  createIssue(o:string,r:string,body:{title:string;body?:string;labels?:string[]}):Promise<Result<Issue>>
  comment(o:string,r:string,i:number,text:string):Promise<Result<Item>>
@@ -23,4 +44,4 @@ export interface Client {
 export class GitHubError extends Error {status:number;response:Result<unknown>}
 export type Source=URL|string|BufferSource|WebAssembly.Module
 export function createClient(options?:{token?:string;source?:Source;fetch?:typeof fetch;timeout?:number;version?:string}):Promise<Client>
-export function createForgestride(source?:Source):Promise<{route(path:Segment[],query?:Query):string; next(link:string):string|null}>
+export function createForgestride(source?:Source):Promise<{route(path:Segment[],query?:Query):string; next(link:string):string|null; aggregate(pairs:BigUint64Array,slots:number):number[]}>

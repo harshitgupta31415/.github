@@ -22,7 +22,7 @@ export async function createLab(read=async url=>{
     if(!rows.length)throw Error('Include a header and at least one data row.')
     if(rows.length>50000)throw Error('Limit the report to 50,000 rows.')
     if(options.mode==='sales'){
-      const report=group(rows,options.group,options.amount)
+      const report=group(rows,options.group,options.amount,options.subgroup||undefined)
       return {title:'Grouped transactions',...report}
     }
     if(options.mode!=='outages')throw Error('Unknown report type')
@@ -37,6 +37,19 @@ export async function createLab(read=async url=>{
     if(format==='json')return new TextEncoder().encode(JSON.stringify(report,null,2))
     const writer=new Map([['xlsx',xlsx],['docx',docx],['pdf',pdf]]).get(format)
     if(!writer)throw Error('Unknown format')
+    if(!report.profile)return writer(report)
+    const groups=report.details?report.details.map(({group,subgroup,count,sum,missing,zeros})=>
+      ({group,subgroup,count,sum,missing,zeros})):report.groups
+    if(format==='xlsx')return writer({groups,types:report.details?{group:'text',subgroup:'text'}:{group:'text'}})
+    if(format==='docx'&&report.details)return writer({sections:[
+      {title:report.title,groups:report.groups},
+      {title:'Breakdown',pageBreakBefore:true,groups}
+    ]})
+    if(format==='pdf'){
+      const layout={group:{width:report.details?13:24}}
+      if(report.details)layout.subgroup={width:13}
+      return writer({title:report.title,groups,layout})
+    }
     return writer(report)
   }
   return {build,encode}

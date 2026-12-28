@@ -14,7 +14,7 @@
 <p id="help">Use a header row and a signed integer measure. A blank amount counts as missing. Zero counts as a reading.</p>
 <label for="file">Open a UTF-8 file · up to 1 MiB</label><input type="file" id="file" accept=".csv,.tsv,.txt">
 <label for="input">Or paste data</label><textarea rows="8" spellcheck="false" id="input" aria-describedby="help"></textarea>
-<div id="columns"><label>Group field<input id="group" value="region"></label><label>Measure field<input id="amount" value="amount"></label></div>
+<div id="columns"><label>Group field<input id="group" value="region"></label><label>Measure field<input id="amount" value="amount"></label><label>Second group (optional)<input id="subgroup" placeholder="e.g. id"></label></div>
 <div id="period" hidden><label>Window start<input id="start"></label><label>Window end<input id="end"></label></div>
 <label>Separator<select id="delimiter"><option value="comma">Comma</option><option value="tab">Tab</option><option value="pipe">Pipe</option><option value="semicolon">Semicolon</option></select></label>
 <div class="buttons"><button id="calculate" class="primary" disabled>Build report</button><button id="reset">Reset sample</button></div></div>
@@ -23,7 +23,7 @@
 <div id="grid" tabindex="0" aria-label="Report table"></div>
 <div id="exports" hidden><h3>Download report</h3>
 <div class="buttons"><button data-format="xlsx">Excel</button><button data-format="docx">Word</button><button data-format="pdf">PDF</button><button data-format="json">JSON</button></div>
-<p class="caption">Office and PDF files contain the full table. JSON also includes the summary. PDF supports printable ASCII and compact columns.</p></div>
+<p class="caption">Office and PDF files contain the full table. JSON also includes the summary, group quality checks and any second-level breakdown for grouped data. PDF supports printable ASCII and compact columns.</p></div>
 <p role="alert" id="error"></p>
 </div></section>
 <footer><a href="/docs/csvstride/">CSV guide</a><a href="/docs/bloodframe/">Group rows</a><a href="/docs/timestride/">Timestamps</a><a href="/docs/spanstride/">Time intervals</a></footer>

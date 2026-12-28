@@ -3,7 +3,7 @@ const get=id=>document.getElementById(id)
 const csv='region,amount,id\nEast,120,001\nWest,0,002\nEast,,003\nWest,-35,004\nNorth,215,005\nEast,60,006'
 const incidents='start,end\n2025-01-01T05:30:00+05:30,2025-01-01T05:32:00+05:30\n2025-01-01T00:01:00Z,2025-01-01T00:03:00Z\n2025-01-01T00:07:00Z,2025-01-01T00:08:00Z'
 const drafts={
-  sales:{input:csv,delimiter:'comma',group:'region',amount:'amount'},
+  sales:{input:csv,delimiter:'comma',group:'region',amount:'amount',subgroup:''},
   outages:{input:incidents,delimiter:'comma',start:'2025-01-01T00:00:00Z',end:'2025-01-01T00:10:00Z'}
 }
 const defaults=structuredClone(drafts)
@@ -29,7 +29,8 @@ function build(){
     const options={mode}
     for(const id of Object.keys(drafts[mode]))options[id]=get(id).value
     report=lab.build(options.input,options)
-    const {groups,profile,summary}=report
+    const {profile,summary}=report
+    const groups=report.details??report.groups
     const metrics=profile?{'Rows':profile.rows,'Missing':profile.missing,'Zeros':profile.zeros,'Groups':groups.length}:
       {'Availability':groups[0].availability_pct+'%','Downtime':summary.covered/1000+' s','Longest uptime':summary.longestGap/1000+' s'}
     for(const [label,value] of Object.entries(metrics)){
@@ -41,7 +42,8 @@ function build(){
     for(const name of Object.keys(groups[0]))head.append(el('th',name))
     for(const row of groups.slice(0,100)){
       const tr=body.insertRow()
-      for(const value of Object.values(row))tr.append(el('td',value))
+      for(const [name,value] of Object.entries(row))
+        tr.append(el('td',name==='missingPercent'?value.toFixed(2)+'%':value))
     }
     get('grid').append(table)
     get('status').textContent=profile?(groups.length>100?'First 100 groups shown. ':'')+'Missing amounts are excluded from counts and sums.':

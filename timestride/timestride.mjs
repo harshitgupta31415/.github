@@ -36,5 +36,18 @@ export async function createTimestride(source = new URL('./timestride.wasm', imp
       return new BigInt64Array(e.memory.buffer,p+8*n,n).slice()
     })
   }
-  return {parse,bucket}
+
+  function runs(times,width,mode) {
+    if(!(times instanceof BigInt64Array))throw TypeError('Expected BigInt64Array')
+    if(!Number.isSafeInteger(width)||width<0||(!mode&&(width===0||width>86400000)))
+      throw RangeError('Invalid width in milliseconds')
+    const n=times.length
+    return withMemory(Math.max(16,24*n),p=>{
+      new BigInt64Array(e.memory.buffer,p,n).set(times)
+      const used=e.ts_runs(p,n,BigInt(width),mode,p+8*n,2*n)
+      if(used<0)throw RangeError('Expected supported timestamps in ascending order')
+      return new BigInt64Array(e.memory.buffer,p+8*n,used*2).slice()
+    })
+  }
+  return {parse,bucket,histogram:(t,width)=>runs(t,width,0),sessions:(t,idle)=>runs(t,idle,1)}
 }
