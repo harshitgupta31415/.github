@@ -3,7 +3,8 @@ export function run(api,input){
   const multi=input?.sections!==undefined
   const sections=multi?input.sections:[{
     title:Array.isArray(input)?'Record report':input?.title??'Group report',
-    groups:Array.isArray(input)?input:input?.groups
+    groups:Array.isArray(input)?input:input?.groups,
+    subsections:input?.subsections
   }]
   if(!Array.isArray(sections)||!sections.length||sections.length>1000)
     throw RangeError('Expected 1 to 1000 sections')
@@ -62,9 +63,22 @@ export function run(api,input){
     const paragraphs=section.paragraphs===undefined?[]:section.paragraphs
     if(!Array.isArray(paragraphs))throw TypeError('Expected paragraphs')
     for(const paragraph of paragraphs){
-      if(typeof paragraph!=='string'||paragraph==='---'||paragraph.startsWith('# '))
+      if(typeof paragraph!=='string'||paragraph==='---'||/^#{1,2} /.test(paragraph))
         throw TypeError('Expected plain paragraphs without layout markers')
       push(cell(paragraph,0))
+    }
+    if(section.subsections!==undefined){
+      if(!Array.isArray(section.subsections))throw TypeError('Expected subsections')
+      for(const entry of section.subsections){
+        if(typeof entry?.title!=='string'||!entry.title.trim()||!Array.isArray(entry.paragraphs))
+          throw TypeError('Expected subsection title and paragraphs')
+        push('## '+cell(entry.title,0))
+        for(const text of entry.paragraphs){
+          if(typeof text!=='string'||text==='---'||/^#{1,2} /.test(text))
+            throw TypeError('Invalid subsection text')
+          push(cell(text,0))
+        }
+      }
     }
     for(const line of lines)push(line)
   }

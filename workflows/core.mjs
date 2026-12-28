@@ -33,11 +33,11 @@ export async function createLab(read=async url=>{
       longest_uptime_ms:result.longestGap,availability_pct:Number((result.availability*100).toFixed(6))}]
     return {title:'Service availability',groups,summary:result,originMs:spans.originMs,window:spans.window}
   }
-  function encode(report,format){
+  function encode(report,format,{paper='A4'}={}){
     if(format==='json')return new TextEncoder().encode(JSON.stringify(report,null,2))
     const writer=new Map([['xlsx',xlsx],['docx',docx],['pdf',pdf]]).get(format)
     if(!writer)throw Error('Unknown format')
-    if(!report.profile)return writer(report)
+    if(!report.profile)return writer(format==='pdf'?{...report,paper}:report)
     const groups=report.details?report.details.map(({group,subgroup,count,sum,missing,zeros})=>
       ({group,subgroup,count,sum,missing,zeros})):report.groups
     const summary={title:report.title,groups:report.groups}
@@ -53,9 +53,9 @@ export async function createLab(read=async url=>{
       summary,{...detail,layout:{orientation:'landscape',margin:720}}
     ]})
     if(format==='pdf'){
-      const overview={...summary,layout:{group:{width:20}}}
+      const overview={...summary,paper,layout:{group:{width:20}}}
       if(!report.details)return writer(overview)
-      return writer({sections:[overview,
+      return writer({paper,sections:[overview,
         {...detail,layout:{group:{width:12},subgroup:{width:12}}}
       ]})
     }

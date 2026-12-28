@@ -73,6 +73,45 @@ export async function createSpanstride(source = new URL('./spanstride.wasm', imp
         met:used<=allowed}
     })
   }
-  return {budgets,intersection:(a,b)=>combine(a,b,0),subtract:(a,b)=>combine(a,b,1),
+
+  function attribute(incidents,{maxMemberships=1000000}={}){
+    if(!Array.isArray(incidents)||incidents.length>100000||
+       !Number.isSafeInteger(maxMemberships)||maxMemberships<1)throw RangeError('Invalid incident budget')
+    const changes=new Map(),ids=new Set()
+    function boundary(t){
+      if(!changes.has(t))changes.set(t,{start:[],end:[]})
+      return changes.get(t)
+    }
+    for(const {id,start,end} of incidents){
+      if(typeof id!=='string'||!id||ids.has(id)||![start,end].every(
+        x=>Number.isInteger(x)&&x>=-2147483648&&x<=2147483647)||start>=end)
+        throw RangeError('Expected unique IDs and increasing int32 endpoints')
+      ids.add(id);boundary(start).start.push(id);boundary(end).end.push(id)
+    }
+    const ticks=[...changes.keys()].sort((a,b)=>a-b),active=new Set(),periods=[]
+    let memberships=0,exclusive=0,peak=0
+    const bySource=new Map([...ids].sort().map(id=>[id,0]))
+    for(let i=0;i+1<ticks.length;i++){
+      const start=ticks[i],end=ticks[i+1],change=changes.get(start)
+      for(const id of change.end)active.delete(id)
+      for(const id of change.start)active.add(id)
+      if(!active.size)continue
+      memberships+=active.size
+      if(memberships>maxMemberships)throw RangeError('Attribution exceeds membership budget')
+      const sources=[...active].sort()
+      periods.push({start,end,sources})
+      peak=Math.max(peak,sources.length)
+      if(sources.length===1){
+        exclusive+=end-start
+        bySource.set(sources[0],bySource.get(sources[0])+end-start)
+      }
+    }
+    const packed=Int32Array.from(periods.flatMap(p=>[p.start,p.end]))
+    const union=scan(packed,0).covered
+    const peakRanges=scan(Int32Array.from(periods.filter(p=>p.sources.length===peak)
+      .flatMap(p=>[p.start,p.end])),0).ranges
+    return {periods,union,exclusive,shared:union-exclusive,bySource:Object.fromEntries(bySource),peak,peakRanges}
+  }
+  return {attribute,budgets,intersection:(a,b)=>combine(a,b,0),subtract:(a,b)=>combine(a,b,1),
     report,merge:pairs=>scan(pairs,0),gaps:pairs=>scan(pairs,1)}
 }

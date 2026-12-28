@@ -72,7 +72,7 @@ function choose(next,reset=false){
 for(const id of Object.keys(drafts))get(id).onclick=()=>choose(id)
 get('reset').onclick=()=>choose(mode,true)
 get('calculate').onclick=build
-for(const node of document.querySelectorAll('input:not([type=file]),select,textarea'))node.oninput=clear
+for(const node of document.querySelectorAll('input:not([type=file]),select:not(#paper),textarea'))node.oninput=clear
 get('file').onchange=async()=>{
   const file=get('file').files[0]
   if(!file)return
@@ -92,7 +92,7 @@ for(const button of document.querySelectorAll('[data-format]'))button.onclick=()
   get('error').textContent=''
   try{
     const format=button.dataset.format
-    const bytes=lab.encode(report,format)
+    const bytes=lab.encode(report,format,{paper:get('paper').value})
     const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}))
     const link=el('a')
     link.href=url

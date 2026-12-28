@@ -49,5 +49,27 @@ export async function createTimestride(source = new URL('./timestride.wasm', imp
       return new BigInt64Array(e.memory.buffer,p+8*n,used*2).slice()
     })
   }
-  return {parse,bucket,histogram:(t,width)=>runs(t,width,0),sessions:(t,idle)=>runs(t,idle,1)}
+
+  function parseMany(values){
+    if(!Array.isArray(values)||values.length>1000000)throw RangeError('Expected up to one million timestamps')
+    const n=values.length,bounds=new Uint32Array(n+1),parts=[]
+    for(let i=0;i<n;i++){
+      const value=values[i]
+      const text=typeof value==='string'&&/^[\x00-\x7f]{20,29}$/.test(value)?value:''
+      parts.push(text)
+      bounds[i+1]=bounds[i]+text.length
+    }
+    const bytes=new TextEncoder().encode(parts.join(''))
+    const offset=Math.ceil((bounds.byteLength+bytes.length)/8)*8
+    return withMemory(offset+n*24,p=>{
+      const start=p+bounds.byteLength
+      new Uint32Array(e.memory.buffer,p,n+1).set(bounds)
+      new Uint8Array(e.memory.buffer,start,bytes.length).set(bytes)
+      if(e.ts_many(start,bytes.length,p,n+1,p+offset,3*n)!==n)throw Error('Invalid timestamp batch')
+      const triples=new BigInt64Array(e.memory.buffer,p+offset,3*n)
+      return Array.from({length:n},(_,i)=>triples[3*i]===1n?
+        {epochMs:Number(triples[3*i+1]),offsetMinutes:Number(triples[3*i+2])}:null)
+    })
+  }
+  return {parse,parseMany,bucket,histogram:(t,width)=>runs(t,width,0),sessions:(t,idle)=>runs(t,idle,1)}
 }

@@ -34,3 +34,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#271619;border-radius
 li[data-level="Advanced"] small{color:#ffb870}
 li[data-level="Starter"] small{color:#a5e0c9}
 li a{overflow-wrap:anywhere}
+
+.starter-links{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px}
+.starter-links a{margin:0;padding:10px 16px;border:1px solid #78322c;border-radius:8px;color:#ffb8aa;background:#2c1012}
+.starter-links a:hover,.starter-links a:focus-visible{background:#551a19;border-color:#ff715b}
+.recent a{border-top-color:#e65a49}
+.recent b{overflow-wrap:anywhere}
