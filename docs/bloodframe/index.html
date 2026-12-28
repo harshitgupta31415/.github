@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bloodframe guide · Filter sensor readings · Bloodstride Labs</title><meta name="description" content="Use an integer column and a validity bitmap to exclude missing observations before grouping by device or computing a moving average.">
+<title>Bloodframe guide · Filter sensor readings · Bloodstride Labs</title><meta name="description" content="Use an integer column and a validity byte array to exclude missing observations before grouping by device or computing a moving average.">
 <link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/icon.png"></head>
 <body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/bloodframe">GitHub ↗</a></header>
-<main><p class="eyebrow">Bloodframe / Guide</p><h1>Filter sensor readings</h1><p class="lead">Use an integer column and a validity bitmap to exclude missing observations before grouping by device or computing a moving average.</p>
-<nav><a href="https://bloodframe.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/bloodframe#readme">API &amp; setup ↗</a></nav>
+<main><p class="eyebrow">Bloodframe / Guide</p><h1>Filter sensor readings</h1><p class="lead">Use an integer column and a validity byte array to exclude missing observations before grouping by device or computing a moving average.</p>
+<nav><a href="https://bloodframe.vercel.app/">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/bloodframe#readme">API &amp; setup ↗</a><a href="https://github.com/Bloodstride-Labs/bloodframe/blob/main/ROADMAP.md">Roadmap ↗</a></nav>
 <section id="start"><h2>Try it locally</h2><p>This experimental engine works with typed columns. A missing value has a zero validity byte. Keep group IDs aligned with the original rows.</p><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/bloodframe.git
 cd bloodframe
 node tests/check.mjs</code></pre><h3>Save as example.mjs in the checkout and run node example.mjs</h3><pre><code>import {createBloodframe} from &#x27;./web/bloodframe.mjs&#x27;
@@ -12,10 +12,12 @@ const table = await createBloodframe(await (await import(&#x27;node:fs/promises&
 const v = Int32Array.of(3, -1, 4)
 const valid = Uint8Array.of(1, 0, 1)
 const rows = table.select(v, 0, 4, valid) // [0, 2]
+const picked = table.gather(v, rows, valid)
+console.log([...picked.values]) // [3, 4]
 const groups = table.group(Uint32Array.of(0, 0, 1), v, rows, 2)
 console.log([...groups]) // 1n, 3n, 3n, 3n, 1n, 4n, 4n, 4n
 console.log([...table.rolling(v, 3, valid)]) // 3n, 1n, 3n, 1n, 7n, 2n</code></pre>
-<aside><strong>Expected result</strong><p>Rows 0 and 2 survive the filter. The last rolling window has sum 7 and count 2, so its mean is 3.5.</p></aside></section>
+<aside><strong>Expected result</strong><p>Rows 0 and 2 survive the filter. Gathering these IDs returns 3 and 4 in that order. Repeating an ID repeats its value and validity byte. The last rolling window has sum 7 and count 2, so its mean is 3.5.</p></aside></section>
 
 <footer><a href="/#projects">← All projects</a><a href="/contribute?project=bloodframe">Contribute to Bloodframe →</a></footer>
 </main></body></html>
