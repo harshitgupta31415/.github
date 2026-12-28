@@ -1,6 +1,11 @@
 import {createTimestride} from './timestride.mjs'
 const get=id=>document.getElementById(id)
 const input=get('input'),initial=input.value
+const offsetLabel=minutes=>{
+  if(minutes===0)return 'Z'
+  const sign=minutes<0?'-':'+',total=Math.abs(minutes)
+  return sign+String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0')
+}
 try {
   const api=await createTimestride()
   function render(){
@@ -12,7 +17,7 @@ try {
         try{return api.parse(line.trim())}catch{throw Error('Check the timestamp and offset on line '+(i+1)+'.')}
       })
       const bins=api.bucket(BigInt64Array.from(parsed,x=>BigInt(x.epochMs)),Number(get('width').value))
-      get('preview').textContent=parsed.map((x,i)=>new Date(x.epochMs).toISOString()+'  →  '+new Date(Number(bins[i])).toISOString()).join('\n')
+      get('preview').textContent=parsed.map((x,i)=>new Date(x.epochMs).toISOString()+'  ['+offsetLabel(x.offsetMinutes)+']  →  '+new Date(Number(bins[i])).toISOString()).join('\n')
       get('status').textContent=parsed.length+' events · '+new Set(bins).size+' UTC buckets'
     }catch(e){get('status').textContent=e.message}
   }

@@ -46,7 +46,14 @@ export async function createMathstride(source = new URL('./mathstride.wasm', imp
     if (code !== 1) throw RangeError(code === -2 ? 'Degenerate input or overflow' : 'Check dimensions and finite values')
     return size
   }
+  function quantiles(values,probabilities) {
+    validate(values); validate(probabilities)
+    return call([values,probabilities],Float64Array,values.length+probabilities.length,
+      (args,p,n)=>checked(e.mt_quantiles(...args,p,n),probabilities.length))
+  }
   return {
+    quantiles,
+    median:values=>quantiles(values,Float64Array.of(.5))[0],
     summary(a) {
       validate(a)
       const [sum,mean,variance,min,max] = call([a],Float64Array,5,(args,p,n)=>checked(e.mt_summary(...args,p,n),5))

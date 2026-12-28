@@ -23,6 +23,12 @@ for await (const issue of client.issues(&#x27;Bloodstride-Labs&#x27;, &#x27;bloo
   console.log(issue.number, issue.title)
 }</code></pre>
 <aside><strong>Expected result</strong><p>The first line identifies Bloodstride-Labs/bloodframe. Issue numbers and titles follow when the query matches. An empty result is valid.</p></aside></section>
+<section id="advanced"><h2>Budget requests across repositories</h2><p>Use the Python client from the current checkout. Accounts are grouped by numeric ID. Anonymous contributions stay separate. Check coverage before interpreting totals because the request budget may skip later repositories. The matching Node method is contributorReport with requestBudget and maxPages options.</p>
+<pre><code>repos = [&quot;Bloodstride-Labs/mathstride&quot;, &quot;Bloodstride-Labs/bloodframe&quot;]
+report = client.contributor_report(repos, request_budget=6, max_pages=4)
+print(report[&quot;coverage&quot;], report[&quot;truncated&quot;])
+print(report[&quot;accounts&quot;], report[&quot;anonymous&quot;])</code></pre>
+<a href="https://github.com/Bloodstride-Labs/forgestride#readme">Current source and API limits ↗</a></section>
 <section id="workflow"><h2>List repository contributors</h2><p>Use the current source checkout and the Python client above. Include anonymous entries without displaying email addresses. The page budget also applies to the Node and TypeScript clients.</p>
 <pre><code>for person in client.contributors(&quot;Bloodstride-Labs&quot;, &quot;bloodframe&quot;, {&quot;anon&quot;: 1}, max_pages=2):
     print(person.get(&quot;login&quot;) or &quot;Anonymous&quot;, person[&quot;contributions&quot;])</code></pre>

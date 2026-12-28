@@ -18,6 +18,12 @@ const groups = table.group(Uint32Array.of(0, 0, 1), v, rows, 2)
 console.log([...groups]) // 1n, 3n, 3n, 3n, 1n, 4n, 4n, 4n
 console.log([...table.rolling(v, 3, valid)]) // 3n, 1n, 3n, 1n, 7n, 2n</code></pre>
 <aside><strong>Expected result</strong><p>Rows 0 and 2 survive the filter. Gathering these IDs returns 3 and 4 in that order. Repeating an ID repeats its value and validity byte. The last rolling window has sum 7 and count 2, so its mean is 3.5.</p></aside></section>
+<section id="advanced"><h2>Rank records and keep their original IDs</h2><p>Stable sorting returns row IDs. Apply those IDs to every column with gather. Ties keep source order, and missing values can go first or last independently of sort direction. Try the order selector above the live preview.</p>
+<pre><code>const values = Int32Array.of(7, 99, 7, 0)
+const present = Uint8Array.of(1, 0, 1, 1)
+const ids = table.order(values, present, {descending: true, nulls: &#x27;last&#x27;})
+console.log([...ids]) // [0, 2, 3, 1]</code></pre>
+<a href="https://github.com/Bloodstride-Labs/bloodframe#readme">Current source and API limits ↗</a></section>
 <section id="workflow"><h2>Audit and summarize transaction exports by group</h2><p>Read JSON records from Csvstride, profile a nullable integer column and calculate count, sum, minimum and maximum for each category. Missing amounts stay separate from zero and group totals keep their exact integer digits. Run this from the current repository root with Node.js 22 or newer.</p>
 <pre><code>node tools/analyze.mjs examples/input.json region amount</code></pre>
 <a href="https://github.com/Bloodstride-Labs/bloodframe#readme">Usage and input limits ↗</a> <a href="/workflows/">Try the Report Lab →</a></section>

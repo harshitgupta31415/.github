@@ -190,9 +190,6 @@
       <li data-kind="SDK" data-level="Intermediate" data-issue="15">
         <a href="https://github.com/Bloodstride-Labs/forgestride/issues/15"><small><span>#15 · SDK</span>Intermediate</small><strong>Add conditional contributor snapshots for repeated dashboard reads ↗</strong><p>Cache each page by query and ETag.</p><b>SDK</b></a>
       </li>
-      <li data-kind="SDK" data-level="Advanced" data-issue="16">
-        <a href="https://github.com/Bloodstride-Labs/forgestride/issues/16"><small><span>#16 · SDK</span>Advanced</small><strong>Build a cross-repository contributor report in both SDKs ↗</strong><p>Accept an explicit repository list, a request budget and a maximum page count.</p><b>SDK</b></a>
-      </li>
     </ul>
   </section>
 
@@ -356,9 +353,6 @@
       <li data-kind="Docs" data-level="Intermediate" data-issue="15">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/15"><small><span>#15 · Docs</span>Intermediate</small><strong>Add a worked calibration example with held-out measurements ↗</strong><p>Build on #14. See the issue for acceptance checks.</p><b>Docs</b></a>
       </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="16">
-        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/16"><small><span>#16 · Blood</span>Advanced</small><strong>Add interpolated quantiles and a median for latency reports ↗</strong><p>Build on #8. See the issue for acceptance checks.</p><b>Blood</b></a>
-      </li>
       <li data-kind="Blood" data-level="Advanced" data-issue="17">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/17"><small><span>#17 · Blood</span>Advanced</small><strong>Summarize tail latency by median and median absolute deviation ↗</strong><p>Build on #16. See the issue for acceptance checks.</p><b>Blood</b></a>
       </li>
@@ -486,15 +480,6 @@
           <b>process_video.py</b>
         </a>
       </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="28">
-        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/28"><small><span>#28 · Tests</span>Starter</small><strong>Test a PGM whose first pixel is a whitespace byte ↗</strong><p>Construct a P5 image whose first sample is 10, 13 or 32.</p><b>Tests</b></a>
-      </li>
-      <li data-kind="Blood" data-level="Intermediate" data-issue="29">
-        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/29"><small><span>#29 · Blood</span>Intermediate</small><strong>Export component measurements with stable object IDs ↗</strong><p>For every connected component return pixel area, bounding box and centroid.</p><b>Blood</b></a>
-      </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="30">
-        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/30"><small><span>#30 · Blood</span>Advanced</small><strong>Track objects through a short image sequence ↗</strong><p>Link component measurements across frames with a configurable overlap threshold and a maximum missed-frame budget.</p><b>Blood</b></a>
-      </li>
     </ul>
   </section>
   <section class="group" data-project="framegate" aria-labelledby="framegate">
@@ -543,9 +528,6 @@
           <b>site/app.mjs</b>
         </a>
       </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="31">
-        <a href="https://github.com/Bloodstride-Labs/framegate/issues/31"><small><span>#31 · Tests</span>Starter</small><strong>Test motion events separated by a single quiet frame ↗</strong><p>Construct a five-frame grayscale input with a quiet transition in the middle.</p><b>Tests</b></a>
-      </li>
       <li data-kind="Blood" data-level="Intermediate" data-issue="32">
         <a href="https://github.com/Bloodstride-Labs/framegate/issues/32"><small><span>#32 · Blood</span>Intermediate</small><strong>Read packed video incrementally with backpressure ↗</strong><p>Handle partial frames across arbitrary stream chunks, keep one comparison session and emit completed events incrementally.</p><b>Blood</b></a>
       </li>
@@ -592,9 +574,6 @@
           <b>windowjoin/__init__.py</b>
         </a>
       </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="31">
-        <a href="https://github.com/Bloodstride-Labs/windowjoin/issues/31"><small><span>#31 · Tests</span>Starter</small><strong>Test unmatched events with a legitimate zero row ID ↗</strong><p>Create an unsorted history where the only match is source index zero.</p><b>Tests</b></a>
-      </li>
       <li data-kind="Blood" data-level="Intermediate" data-issue="32">
         <a href="https://github.com/Bloodstride-Labs/windowjoin/issues/32"><small><span>#32 · Blood</span>Intermediate</small><strong>Join events against a time-bounded history snapshot ↗</strong><p>Support a per-event freshness budget and emit matched timestamp, signed age and a reason for misses.</p><b>Blood</b></a>
       </li>
@@ -624,12 +603,6 @@
           <p>Show how per-worker limits and per-process app resources interact using two workers, a connection limit of 128 and a pool of ten database connections per worker.</p>
           <b>docs/operations.md</b>
         </a>
-      </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="36">
-        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/36"><small><span>#36 · Tests</span>Starter</small><strong>Test configuration output with fractional timeouts and disabled lifespan ↗</strong><p>Check effective read and write timeouts, lifespan and unbuffered mode in a single subprocess call.</p><b>Tests</b></a>
-      </li>
-      <li data-kind="Python" data-level="Intermediate" data-issue="37">
-        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/37"><small><span>#37 · Python</span>Intermediate</small><strong>Add structured access logging with request duration ↗</strong><p>Offer an opt-in JSON log mode for status, elapsed time, response bytes and worker ID.</p><b>Python</b></a>
       </li>
       <li data-kind="Python" data-level="Advanced" data-issue="38">
         <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/38"><small><span>#38 · Python</span>Advanced</small><strong>Expose graceful drain state during worker shutdown ↗</strong><p>Expose a local readiness signal that changes before a worker stops accepting new requests.</p><b>Python</b></a>
@@ -738,20 +711,11 @@
     <div class="group-top"><h2 id="timestride"><img alt="" width="36" height="36" src="/timestride/mark.svg">Timestride</h2>
     <div><a href="https://github.com/Bloodstride-Labs/timestride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="/docs/timestride/">Example ↗</a></div></div>
     <ul>
-      <li data-kind="Docs" data-level="Starter" data-issue="2">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/2"><small><span>#2 · Docs</span>Starter</small><strong>Explain midnight crossings with signed offsets ↗</strong><p>Show two equivalent instants on different calendar dates.</p><b>Docs</b></a>
-      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="3">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/3"><small><span>#3 · Tests</span>Starter</small><strong>Cover century boundaries and invalid day numbers ↗</strong><p>Exercise the Gregorian exceptions in both native and bundled builds.</p><b>Tests</b></a>
       </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="4">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/4"><small><span>#4 · Tests</span>Starter</small><strong>Check every truncated timestamp suffix ↗</strong><p>Guard the parser at each input boundary, including partial offsets.</p><b>Tests</b></a>
-      </li>
       <li data-kind="Docs" data-level="Starter" data-issue="5">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/5"><small><span>#5 · Docs</span>Starter</small><strong>Show UTC buckets before and after the Unix epoch ↗</strong><p>Explain why a bucket uses floor division for negative time.</p><b>Docs</b></a>
-      </li>
-      <li data-kind="Browser" data-level="Starter" data-issue="6">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/6"><small><span>#6 · Browser</span>Starter</small><strong>Show the UTC offset beside each parsed event ↗</strong><p>Help readers distinguish equal instants that have different source clocks.</p><b>Browser</b></a>
       </li>
       <li data-kind="Tests" data-level="Starter" data-issue="7">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/7"><small><span>#7 · Tests</span>Starter</small><strong>Test bucket subviews and retained results ↗</strong><p>Check that a call respects a nonzero byte offset and leaves its input intact.</p><b>Tests</b></a>
@@ -795,20 +759,11 @@
     <div class="group-top"><h2 id="spanstride"><img alt="" width="36" height="36" src="/spanstride/mark.svg">Spanstride</h2>
     <div><a href="https://github.com/Bloodstride-Labs/spanstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="/docs/spanstride/">Example ↗</a></div></div>
     <ul>
-      <li data-kind="Docs" data-level="Starter" data-issue="2">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/2"><small><span>#2 · Docs</span>Starter</small><strong>Explain touching versus separated incident reports ↗</strong><p>Show why adjacent outages form one continuous interval.</p><b>Docs</b></a>
-      </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="3">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/3"><small><span>#3 · Tests</span>Starter</small><strong>Cover identical starts and nested maintenance windows ↗</strong><p>Guard against shorter intervals moving the merged end backward.</p><b>Tests</b></a>
-      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="4">
         <a href="https://github.com/Bloodstride-Labs/spanstride/issues/4"><small><span>#4 · Tests</span>Starter</small><strong>Verify short native buffers leave every output intact ↗</strong><p>Check the preflight contract for each native buffer.</p><b>Tests</b></a>
       </li>
       <li data-kind="Docs" data-level="Starter" data-issue="5">
         <a href="https://github.com/Bloodstride-Labs/spanstride/issues/5"><small><span>#5 · Docs</span>Starter</small><strong>Convert absolute event times to relative ticks safely ↗</strong><p>Show a realistic way to avoid truncating large Unix milliseconds.</p><b>Docs</b></a>
-      </li>
-      <li data-kind="Browser" data-level="Starter" data-issue="6">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/6"><small><span>#6 · Browser</span>Starter</small><strong>Show a useful error for an out-of-order incident ↗</strong><p>Point readers to the failing line without silently sorting the data.</p><b>Browser</b></a>
       </li>
       <li data-kind="Tests" data-level="Starter" data-issue="7">
         <a href="https://github.com/Bloodstride-Labs/spanstride/issues/7"><small><span>#7 · Tests</span>Starter</small><strong>Add translation and repeated-merge invariants ↗</strong><p>Check the union under equivalent transformations of the input.</p><b>Tests</b></a>
