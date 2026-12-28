@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanstride guide · Measure downtime without double counting · Bloodstride Labs</title><meta name="description" content="Merge time ranges, find gaps and measure coverage.">
+<link rel="stylesheet" href="/docs/guide.css"><link rel="icon" href="/spanstride/mark.svg"></head>
+<body><header><a href="/#projects"><img width="32" height="32" src="/logo.png" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/spanstride">GitHub ↗</a></header>
+<main><p class="eyebrow">Spanstride / Guide</p><h1>Measure downtime without double counting</h1><p class="lead">Two monitors may flag the same outage. Treat each incident as a half-open interval and merge overlapping reports before adding durations.</p>
+<nav><a href="/spanstride/#demo">Open demo ↗</a><a href="#start">Quickstart ↓</a><a href="https://github.com/Bloodstride-Labs/spanstride#native-interface">C API ↗</a></nav>
+<section id="start"><h2>Try it locally</h2><h3>Use Node.js 22 or newer</h3><pre><code>git clone https://github.com/Bloodstride-Labs/spanstride.git
+cd spanstride
+node tests/check.mjs</code></pre><h3>Save as example.mjs and run node example.mjs</h3><pre><code>import {readFile} from &#x27;node:fs/promises&#x27;
+import {createSpanstride} from &#x27;./web/spanstride.mjs&#x27;
+const api = await createSpanstride(await readFile(&#x27;./web/spanstride.wasm&#x27;))
+const spans = Int32Array.of(0, 5, 3, 7, 10, 13)
+console.log([...api.merge(spans).ranges]) // [0, 7, 10, 13]
+console.log([...api.gaps(spans).ranges]) // [7, 10]
+console.log(api.merge(spans).covered) // 10</code></pre>
+<aside><strong>Expected result</strong><p>The first two incidents combine into [0, 7). The last covers [10, 13). That gives 10 minutes of downtime and one three-minute gap.</p></aside></section>
+<section><h2>Input rules</h2><p>Use an Int32Array of alternating start and end coordinates, sorted by start. Each interval includes its start and excludes its end. Keep the same unit throughout. Use relative ticks for long timestamps. Validate the bounds before converting to Int32Array.</p><p>merge combines overlapping and touching intervals. gaps returns only the uncovered ranges between the first start and final end. Both return fresh ranges and the same totals for covered, uncovered and longestGap. Empty input produces empty ranges and zero totals. Reversed, empty, unsorted or incomplete intervals are rejected.</p><p>The JavaScript adapter throws on invalid input and limits temporary memory to 128 MiB per call. The browser demo processes up to 500 lines locally.</p>
+<p>Using both libraries together? Parse the clock readings first, subtract a common origin and verify each relative tick fits a signed 32-bit integer before constructing the interval array.</p><a href="/docs/timestride/">See the Timestride guide →</a></section>
+<footer><a href="/#projects">← All projects</a><a href="/contribute?project=spanstride">Contribute to Spanstride →</a></footer></main></body></html>

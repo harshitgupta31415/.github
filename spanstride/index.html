@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180709"><title>Spanstride · Measure incident coverage · Bloodstride Labs</title>
+<meta name="description" content="Merge overlapping time intervals, find internal gaps and measure coverage in Blood. Native C and WebAssembly APIs."><base href="/spanstride/">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./lab.css">
+<script defer src="./github-stars.js"></script><script defer src="./volume.js"></script>
+<script type="module" src="./demo.mjs"></script>
+<link rel="stylesheet" href="./family.css"><script defer src="./family.js"></script>
+</head><body class="library">
+<div class="family" role="navigation" aria-label="Bloodstride projects">
+<a href="https://bloodstride-labs.vercel.app/"><svg aria-hidden="true" viewBox="0 0 20 26"><path fill="#ff4d37" d="M10 0C8 6 1 11 1 17a9 9 0 0018 0C19 11 12 6 10 0Z"/><path fill="#8a0c1c" d="M10 9v15c9-2 8-8 0-15Z"/></svg>Bloodstride Labs</a>
+<a href="https://bloodstride-labs.vercel.app/docs/spanstride/">Docs</a><a href="https://bloodstride-labs.vercel.app/contribute?project=spanstride">Contribute</a>
+<select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://forgestride.vercel.app/">Forgestride</option><option value="https://pulse-asgi.vercel.app/">Pulse ASGI</option><option value="https://bloodframe.vercel.app/">Bloodframe</option><option value="https://windowjoin.vercel.app/">Windowjoin</option><option value="https://mathstride.vercel.app/">Mathstride</option><option value="https://bloodstride-labs.vercel.app/timestride/">Timestride</option><option value="https://bloodstride-labs.vercel.app/spanstride/" selected>Spanstride</option><option value="https://csvstride.vercel.app/">Csvstride</option><option value="https://jsonstride.vercel.app/">Jsonstride</option><option value="https://textstride.vercel.app/">Textstride</option><option value="https://sheetstride-eta.vercel.app/">Sheetstride</option><option value="https://docstride.vercel.app/">Docstride</option><option value="https://pagestride.vercel.app/">Pagestride</option><option value="https://maskstride.vercel.app/">Maskstride</option><option value="https://runmask.vercel.app/">Runmask</option><option value="https://framegate.vercel.app/">Framegate</option><option value="https://peakstride-two.vercel.app/">Peakstride</option></select></div>
+<header><a href="/spanstride/#demo">Try it</a><a href="/spanstride/#guide">Format</a><a href="/spanstride/#install">Setup</a><a class="github-star" data-star-repo="Bloodstride-Labs/spanstride" href="https://github.com/Bloodstride-Labs/spanstride" aria-label="Star spanstride on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg>Star<small class="star-extra">on GitHub</small><span class="star-count" hidden></span></a></header>
+<main>
+<div class="hero3"><div><div class="eyeline">Time analysis · Blood + WebAssembly</div>
+<h1>Spanstride</h1><p>Calculate downtime from incident reports. Merge overlapping or touching ranges so simultaneous outages count only once. Inspect the idle time between incidents.</p>
+<a class="primary" href="/spanstride/#demo">Try the example ↓</a><a href="https://github.com/Bloodstride-Labs/spanstride#input-contract">Read the API ↗</a></div>
+<figure><canvas id="volume" width="675" height="600" role="img" aria-label="Animated red orbital ribbons"></canvas><button id="rotate" type="button">Pause motion</button></figure></div>
+<div class="features"><article><span class="eyeline">01</span><h3>Merge</h3><p>Combine overlapping incidents.</p></article><article><span class="eyeline">02</span><h3>Find gaps</h3><p>Locate breaks between ranges.</p></article><article><span class="eyeline">03</span><h3>Measure</h3><p>Count covered time once.</p></article></div>
+<h2 id="demo">Measure incident coverage</h2>
+<section class="quick"><p>Up to 500 rows. Calculations stay in your browser.</p>
+<label for="input">Start, end in minutes, sorted by start</label><textarea spellcheck="false" id="input" rows="5">0, 5
+3, 7
+10, 13</textarea>
+<div class="actions"><button type="button" id="run" disabled>Calculate</button><button type="button" id="reset">Reset example</button></div>
+<p id="status" role="status">Loading module…</p><div class="scroll" id="preview"></div></section>
+<section class="quick" id="guide"><h2>Input format</h2><p>Use an Int32Array of alternating start and end coordinates, sorted by start. Each interval includes its start and excludes its end. Keep the same unit throughout. Use relative ticks for long timestamps. Validate the bounds before converting to Int32Array.</p><p>merge combines overlapping and touching intervals. gaps returns only the uncovered ranges between the first start and final end. Both return fresh ranges and the same totals for covered, uncovered and longestGap. Empty input produces empty ranges and zero totals. Reversed, empty, unsorted or incomplete intervals are rejected.</p></section>
+<section class="quick" id="install"><h2>Run locally</h2><p>Use Node.js 22 or newer.</p><pre><code>git clone https://github.com/Bloodstride-Labs/spanstride.git
+cd spanstride
+node tests/check.mjs
+node tests/demo.mjs</code></pre></section>
+<footer><a href="https://github.com/Bloodstride-Labs/spanstride/issues">Issues ↗</a><a href="https://bloodstride-labs.vercel.app/contribute?project=spanstride">Start contributing →</a></footer></main></body></html>
