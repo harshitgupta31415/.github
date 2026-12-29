@@ -40,3 +40,19 @@ li a{overflow-wrap:anywhere}
 .starter-links a:hover,.starter-links a:focus-visible{background:#551a19;border-color:#ff715b}
 .recent a{border-top-color:#e65a49}
 .recent b{overflow-wrap:anywhere}
+
+/* Leave the page focused on tasks at smaller widths. */
+@media(min-width:960px){
+  .intro{position:relative;padding-right:27%;isolation:isolate}
+  .intro::after{
+    content:"";position:absolute;z-index:-1;right:0;top:50%;width:26%;aspect-ratio:1;
+    background:url(/forms/docs.webp) center / contain no-repeat;
+    transform:translateY(-50%) rotate(-10deg);
+    filter:drop-shadow(0 12px 42px #fe321a38);
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .intro::after,ul a{transition:transform .35s ease,border-color .2s}
+  .intro:hover::after{transform:translateY(-50%) perspective(700px) rotateY(-14deg) rotate(5deg)}
+  ul a:hover,ul a:focus-visible{transform:perspective(900px) translateY(-3px) rotateX(2deg)}
+}
