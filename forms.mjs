@@ -1,5 +1,4 @@
-// Closed parametric sweeps, in world coordinates. The same meshes and lighting
-// work in the GPU renderer, the CPU fallback and the small directory previews.
+// Parametric meshes and lighting for the static project directory previews.
 const {PI, sin, cos, sqrt, max, min, pow, exp, hypot} = Math
 const tau = 2*PI
 const unit = ([x,y,z]) => {

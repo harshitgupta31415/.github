@@ -12,10 +12,6 @@
 <script defer src="./project-stars.js"></script>
 <script defer src="./directory.js"></script>
 <link rel="stylesheet" href="./replay.css">
-<link rel="stylesheet" href="./kinetic.css">
-<link rel="modulepreload" href="./scene.mjs">
-<link rel="modulepreload" href="./forms.mjs">
-<link rel="modulepreload" href="./renderer.mjs">
 </head>
 <body data-view="lab">
 <header><div class="wrap bar">
@@ -29,33 +25,12 @@
 </div></header>
 <main>
   <div class="top"><div class="wrap"><div class="pitch">
-    <div class="tag"><i></i>17 libraries &nbsp; / &nbsp; 5 categories</div>
+    <div class="tag"><i></i>Bloodstride Labs · 17 projects</div>
     <h1>Open-source<br>tools in <em>Blood.</em></h1>
-    <p class="lead">Join datasets, trace motion, or build reports. Try every library directly in your browser.</p>
-    <div class="calls"><a href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a href="/workflows/">Open Report Lab <span aria-hidden="true">↗</span></a></div>
+    <p class="lead">Try 17 interactive tools. Join CSV files, audit outages, measure photos or build a report without installing a package.</p>
+    <div class="calls"><a href="#projects">Explore projects ↓</a><a href="/workflows/">Open Report Lab →</a></div>
   </div>
-  <div class="viewer" role="group" aria-label="Explore the project categories in 3D">
-    <div class="stage">
-      <img class="still" src="./forms/api.webp" width="920" height="920" fetchpriority="high" alt="">
-      <canvas id="flare" width="640" height="640" role="group" title="Drag to rotate · Home to reset" aria-label="Rotate the 3D sculpture" aria-describedby="rotation-help"></canvas>
-    </div>
-    <span id="rotation-help">Drag to rotate. Use arrow keys to turn, Home to reset and Space to pause or play.</span>
-    <div class="scene-controls">
-      <button id="prev-form" type="button" aria-label="Previous category" title="Previous category">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <div class="scene-label" aria-live="polite" aria-atomic="true">
-        <span id="position">01 / 05</span>
-        <a id="area-link" href="?area=api#projects"><span id="area-name">GitHub &amp; web services</span> <span aria-hidden="true">↘</span></a>
-      </div>
-      <button id="next-form" type="button" aria-label="Next category" title="Next category">
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-      <button id="motion" type="button" aria-label="Pause motion" title="Pause motion">
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg>
-      </button>
-    </div>
-  </div>
+  <canvas id="flare" aria-hidden="true"></canvas><button type="button" id="motion" aria-label="Pause motion">Ⅱ Pause motion</button>
   </div></div>
   <div class="wrap">
     <section class="slice directory" id="projects" aria-labelledby="directory-title">
@@ -332,5 +307,5 @@
   </div>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#"><img src="./logo.png" width="32" height="32" alt="">Bloodstride Labs</a><a href="https://github.com/Bloodstride-Labs/.github">Site source ↗</a><a href="https://github.com/harshitgupta31415">Harshit Gupta ↗</a><a href="https://github.com/Bloodstride-Labs">GitHub ↗</a></div></footer>
-<script type="module" src="./flare.js"></script>
+<script src="./flare.js"></script>
 </body></html>
