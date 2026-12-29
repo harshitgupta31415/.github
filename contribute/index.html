@@ -17,7 +17,7 @@
 <div class="family" role="navigation" aria-label="Bloodstride projects">
 <a href="https://bloodstride-labs.vercel.app/"><svg aria-hidden="true" viewBox="0 0 20 26"><path fill="#ff4d37" d="M10 0C8 6 1 11 1 17a9 9 0 0018 0C19 11 12 6 10 0Z"/><path fill="#8a0c1c" d="M10 9v15c9-2 8-8 0-15Z"/></svg>Bloodstride Labs</a>
 <a href="https://bloodstride-labs.vercel.app/#measurements">Compare</a><a href="https://bloodstride-labs.vercel.app/contribute">Contribute</a>
-<select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://forgestride.vercel.app/">Forgestride</option><option value="https://pulse-asgi.vercel.app/">Pulse ASGI</option><option value="https://bloodframe.vercel.app/">Bloodframe</option><option value="https://windowjoin.vercel.app/">Windowjoin</option><option value="https://mathstride.vercel.app/">Mathstride</option><option value="https://bloodstride-labs.vercel.app/timestride/">Timestride</option><option value="https://bloodstride-labs.vercel.app/spanstride/">Spanstride</option><option value="https://csvstride.vercel.app/">Csvstride</option><option value="https://jsonstride.vercel.app/">Jsonstride</option><option value="https://textstride.vercel.app/">Textstride</option><option value="https://sheetstride-eta.vercel.app/">Sheetstride</option><option value="https://docstride.vercel.app/">Docstride</option><option value="https://pagestride.vercel.app/">Pagestride</option><option value="https://maskstride.vercel.app/">Maskstride</option><option value="https://runmask.vercel.app/">Runmask</option><option value="https://framegate.vercel.app/">Framegate</option><option value="https://peakstride-two.vercel.app/">Peakstride</option></select></div>
+<select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://forgestride.vercel.app/">Forgestride</option><option value="https://pulse-asgi.vercel.app/">Pulse ASGI</option><option value="https://bloodframe.vercel.app/">Bloodframe</option><option value="https://windowjoin.vercel.app/">Windowjoin</option><option value="https://mathstride.vercel.app/">Mathstride</option><option value="https://bloodstride-labs.vercel.app/timestride/">Timestride</option><option value="https://bloodstride-labs.vercel.app/spanstride/">Spanstride</option><option value="https://csvstride.vercel.app/">Csvstride</option><option value="https://jsonstride.vercel.app/">Jsonstride</option><option value="https://textstride.vercel.app/">Textstride</option><option value="https://sheetstride-eta.vercel.app/">Sheetstride</option><option value="https://docstride.vercel.app/">Docstride</option><option value="https://pagestride.vercel.app/">Pagestride</option><option value="https://maskstride.vercel.app/">Maskstride</option><option value="https://runmask.vercel.app/">Runmask</option><option value="https://framegate.vercel.app/">Framegate</option><option value="https://peakstride-two.vercel.app/">Peakstride</option><option value="https://bloodstride-labs.vercel.app/contribute/?project=cookbook">Cookbook</option></select></div>
 <header class="wrap bar">
   <a class="brand" href="/"><img src="/logo.png" width="40" height="40" alt="">Bloodstride Labs</a>
   <a href="/#projects">Projects ↗</a>
@@ -35,7 +35,7 @@
     </nav>
   </div>
   <div id="filters" hidden>
-    <label>Project<select id="project"><option value="">All projects</option><option value="csvstride">Csvstride</option><option value="jsonstride">Jsonstride</option><option value="textstride">Textstride</option><option value="forgestride">Forgestride</option><option value="sheetstride">Sheetstride</option><option value="docstride">Docstride</option><option value="pagestride">Pagestride</option><option value="mathstride">Mathstride</option><option value="bloodframe">Bloodframe</option><option value="maskstride">Maskstride</option><option value="framegate">Framegate</option><option value="windowjoin">Windowjoin</option><option value="pulse-asgi">Pulse ASGI</option><option value="runmask">Runmask</option><option value="peakstride">Peakstride</option><option value="timestride">Timestride</option><option value="spanstride">Spanstride</option></select></label>
+    <label>Project<select id="project"><option value="">All projects</option><option value="csvstride">Csvstride</option><option value="jsonstride">Jsonstride</option><option value="textstride">Textstride</option><option value="forgestride">Forgestride</option><option value="sheetstride">Sheetstride</option><option value="docstride">Docstride</option><option value="pagestride">Pagestride</option><option value="mathstride">Mathstride</option><option value="bloodframe">Bloodframe</option><option value="maskstride">Maskstride</option><option value="framegate">Framegate</option><option value="windowjoin">Windowjoin</option><option value="pulse-asgi">Pulse ASGI</option><option value="runmask">Runmask</option><option value="peakstride">Peakstride</option><option value="timestride">Timestride</option><option value="spanstride">Spanstride</option><option value="cookbook">Cookbook</option></select></label>
     <label>Skill<select id="kind"><option value="">All skills</option><option value="Browser">Browser · HTML &amp; JS</option><option value="Python">Python</option><option value="Blood">Blood</option><option value="Tests">Testing</option><option value="SDK">SDK</option><option value="Docs">Documentation</option></select></label>
     <label>Difficulty<select id="level"><option value="">All levels</option><option>Starter</option><option>Intermediate</option><option>Advanced</option></select></label>
     <button type="button" id="clear">Reset filters</button>
@@ -50,6 +50,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/csvstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/csvstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="31" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/csvstride/issues/31"><small><span>#31 · Tests</span>Starter</small><strong>Test reject redaction when two fields fail in one record ↗</strong><p>Keep the original field values out of a multi-error reject record.</p><b>tests/workflow.mjs</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="28" class="recent">
         <a href="https://github.com/Bloodstride-Labs/csvstride/issues/28"><small><span>#28 · Tests</span>Starter</small><strong>Exercise the streaming reader with a tab delimiter and split BOM ↗</strong><p>Use a UTF-8 BOM, tab-separated columns, an embedded tab in a quoted field and a CRLF record boundary.</p><b>tests/check.mjs</b></a>
       </li>
@@ -76,6 +79,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/jsonstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/jsonstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="30" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/jsonstride/issues/30"><small><span>#30 · Tests</span>Starter</small><strong>Preserve an escaped key when two output fields share a pointer ↗</strong><p>Project one escaped JSON key into two separate output fields.</p><b>tests/workflow.mjs</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="27" class="recent">
         <a href="https://github.com/Bloodstride-Labs/jsonstride/issues/27"><small><span>#27 · Tests</span>Starter</small><strong>Verify UTF-8 byte offsets in compiled pointer results ↗</strong><p>Place an emoji and an accented key before a nested numeric value.</p><b>tests/check.mjs</b></a>
       </li>
@@ -121,6 +127,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/textstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/textstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="30" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/textstride/issues/30"><small><span>#30 · Tests</span>Starter</small><strong>Keep top-k results stable across catalog length buckets ↗</strong><p>Check that equally good matches retain their original order.</p><b>tests/check.mjs</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="27" class="recent">
         <a href="https://github.com/Bloodstride-Labs/textstride/issues/27"><small><span>#27 · Tests</span>Starter</small><strong>Check index ownership when a caller edits the label array ↗</strong><p>Build an index with a duplicated label and one emoji.</p><b>tests/check.mjs</b></a>
       </li>
@@ -155,6 +164,12 @@
       <div><a href="https://github.com/Bloodstride-Labs/forgestride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/forgestride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="34" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/forgestride/issues/34"><small><span>#34 · Tests</span>Starter</small><strong>Check cancellation before the next repository request ↗</strong><p>Cancel a local two-repository scan and verify the second request never starts.</p><b>tests/check.mjs</b></a>
+      </li>
+      <li data-kind="SDK Python" data-level="Advanced" data-issue="40" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/forgestride/issues/40"><small><span>#40 · SDK</span>Advanced</small><strong>Resume a two-page workflow attempt across a Python and Node client ↗</strong><p>Continue an offline job listing using a cursor from the other client.</p><b>tests/test_client.py</b></a>
+      </li>
       <li data-kind="Python" data-level="Starter" data-issue="30" class="recent">
         <a href="https://github.com/Bloodstride-Labs/forgestride/issues/30"><small><span>#30 · Python</span>Starter</small><strong>Test truncated review pagination in the Python client ↗</strong><p>Use the fake transport to return a reviews page with a next link and max_pages=1.</p><b>tests/test_client.py</b></a>
       </li>
@@ -170,6 +185,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/sheetstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/sheetstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="30" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/sheetstride/issues/30"><small><span>#30 · Python</span>Starter</small><strong>Test the 31-sheet partition boundary ↗</strong><p>Check a workbook exactly at the sheet limit and just beyond it.</p><b>tests/read_report.py</b></a>
+      </li>
       <li data-kind="Python" data-level="Starter" data-issue="27" class="recent">
         <a href="https://github.com/Bloodstride-Labs/sheetstride/issues/27"><small><span>#27 · Python</span>Starter</small><strong>Verify independent column types in a two-sheet workbook ↗</strong><p>Export the same numeric-looking identifier in two sheets using text in one and integer in the other.</p><b>tests/read_report.py</b></a>
       </li>
@@ -201,6 +219,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/docstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/docstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="30" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/docstride/issues/30"><small><span>#30 · Python</span>Starter</small><strong>Keep subsection headings inside their original Word sections ↗</strong><p>Read the generated document and confirm the heading order.</p><b>tests/read_report.py</b></a>
+      </li>
       <li data-kind="Python" data-level="Starter" data-issue="27" class="recent">
         <a href="https://github.com/Bloodstride-Labs/docstride/issues/27"><small><span>#27 · Python</span>Starter</small><strong>Verify omitted widths in a landscape report ↗</strong><p>Render a landscape section with a 720-twip margin and three columns without explicit widths.</p><b>tests/read_report.py</b></a>
       </li>
@@ -232,6 +253,9 @@
       <div><a href="https://github.com/Bloodstride-Labs/pagestride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/pagestride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="31" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/pagestride/issues/31"><small><span>#31 · Python</span>Starter</small><strong>Check a wrapped row on the last available Letter line ↗</strong><p>Check the last row at a page break in an exported PDF.</p><b>tests/read_report.py</b></a>
+      </li>
       <li data-kind="Python" data-level="Starter" data-issue="28" class="recent">
         <a href="https://github.com/Bloodstride-Labs/pagestride/issues/28"><small><span>#28 · Python</span>Starter</small><strong>Check that repeated PDF table headers do not create extra bookmarks ↗</strong><p>Export a section spanning at least three pages and a second short section.</p><b>tests/read_report.py</b></a>
       </li>
@@ -260,6 +284,12 @@
     </div>
     <p class="detail"><a href="https://github.com/Bloodstride-Labs/mathstride/blob/main/ROADMAP.md">View the implementation order ↗</a></p>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="47" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/47"><small><span>#47 · Tests</span>Starter</small><strong>Test a multivariate fit on an exact plane with a scaled feature ↗</strong><p>Fit known coefficients and compare predictions after rescaling a feature.</p><b>tests/check.mjs</b></a>
+      </li>
+      <li data-kind="Docs" data-level="Starter" data-issue="44" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/mathstride/issues/44"><small><span>#44 · Docs</span>Starter</small><strong>Document convergence diagnostics for robust calibration ↗</strong><p>Explain how to interpret a fit that stops before convergence.</p><b>README.md</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="41" class="recent">
         <a href="https://github.com/Bloodstride-Labs/mathstride/issues/41"><small><span>#41 · Tests</span>Starter</small><strong>Prove held-out metrics weight observations in a short final fold ↗</strong><p>Choose a block size leaving one held-out row in the last fold.</p><b>tests/check.mjs</b></a>
       </li>
@@ -303,17 +333,17 @@
     <p class="detail">Take on a larger feature in the <a href="https://github.com/Bloodstride-Labs/bloodframe/milestones">six development milestones</a>, or try a small change below.</p>
     <p class="detail"><a href="https://github.com/Bloodstride-Labs/bloodframe/blob/main/ROADMAP.md">View the implementation order ↗</a></p>
     <ul>
-      <li data-kind="Tests" data-level="Starter" data-issue="79" class="recent">
-        <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/79"><small><span>#79 · Tests</span>Starter</small><strong>Round-trip a header-only table with explicit types ↗</strong><p>Create a zero-row table with one text column and one int32 column.</p><b>tests/check.mjs</b></a>
+      <li data-kind="Tests" data-level="Starter" data-issue="88" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/88"><small><span>#88 · Tests</span>Starter</small><strong>Check an all-null window between two interleaved groups ↗</strong><p>Show how a rolling window handles valid zeros and two missing observations.</p><b>tests/check.mjs</b></a>
+      </li>
+      <li data-kind="Tests" data-level="Starter" data-issue="83" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/83"><small><span>#83 · Tests</span>Starter</small><strong>Verify totals across the signed 32-bit boundary in a pivot ↗</strong><p>Check that large positive and negative sums retain their exact values.</p><b>tests/check.mjs</b></a>
       </li>
       <li data-kind="Docs" data-level="Starter" data-issue="1">
         <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/1"><small><span>#1 · Docs</span>Starter</small><strong>Explain nullable groups ↗</strong><p>Write a six-row example with empty groups.</p><b>Docs</b></a>
       </li>
       <li data-kind="Browser" data-level="Starter" data-issue="24">
         <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/24"><small><span>#24 · Browser</span>Starter</small><strong>Reset the interactive table ↗</strong><p>Restore both slider values and recompute.</p><b>Browser</b></a>
-      </li>
-      <li data-kind="Tests" data-level="Starter" data-issue="27">
-        <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/27"><small><span>#27 · Tests</span>Starter</small><strong>Verify typed array offsets ↗</strong><p>Check guard values around a subarray.</p><b>Tests</b></a>
       </li>
       <li data-kind="SDK" data-level="Intermediate" data-issue="30">
         <a href="https://github.com/Bloodstride-Labs/bloodframe/issues/30">
@@ -338,6 +368,15 @@
       <div><a href="https://github.com/Bloodstride-Labs/maskstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/maskstride/discussions/9">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Docs" data-level="Starter" data-issue="55" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/55"><small><span>#55 · Docs</span>Starter</small><strong>Add a camera-free example that counts directed crossings ↗</strong><p>Count line crossings using synthetic frames and a tracking file.</p><b>docs/video-and-contours.md</b></a>
+      </li>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="51" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/51"><small><span>#51 · Python</span>Starter</small><strong>Reject invalid foreground coverage before reading a frame ↗</strong><p>Reject invalid coverage thresholds before consuming any source data.</p><b>test_media.py</b></a>
+      </li>
+      <li data-kind="Python" data-level="Advanced" data-issue="59" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/maskstride/issues/59"><small><span>#59 · Python</span>Advanced</small><strong>Report dwell time inside a polygon for tracked objects ↗</strong><p>Define boundary behavior, missed observations and expired tracks.</p><b>process_video.py</b></a>
+      </li>
       <li data-kind="Docs" data-level="Starter" data-issue="47" class="recent">
         <a href="https://github.com/Bloodstride-Labs/maskstride/issues/47"><small><span>#47 · Docs</span>Starter</small><strong>Document how to verify a recording before publishing it ↗</strong><p>Add a camera-free example using the generated pattern, FFV1 and a fresh MKV path.</p><b>docs/video-and-contours.md</b></a>
       </li>
@@ -352,6 +391,12 @@
       <div><a href="https://github.com/Bloodstride-Labs/framegate/blob/harshitgupta31415/framegate-core/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/framegate/discussions/16">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="51" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/framegate/issues/51"><small><span>#51 · Tests</span>Starter</small><strong>Test regional motion across a partially filled edge tile ↗</strong><p>Cover the short tile on the right edge of an image.</p><b>tests/wasm.mjs</b></a>
+      </li>
+      <li data-kind="Docs" data-level="Starter" data-issue="48" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/framegate/issues/48"><small><span>#48 · Docs</span>Starter</small><strong>Show how a time gap ends a confirmed zone event ↗</strong><p>Show how an interruption ends an event using synthetic frames.</p><b>README.md</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="45" class="recent">
         <a href="https://github.com/Bloodstride-Labs/framegate/issues/45"><small><span>#45 · Tests</span>Starter</small><strong>Test overlapping zones with independent motion thresholds ↗</strong><p>Create two overlapping grayscale zones.</p><b>tests/wasm.mjs</b></a>
       </li>
@@ -395,6 +440,12 @@
       <div><a href="https://github.com/Bloodstride-Labs/windowjoin/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/windowjoin/discussions/14">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="52" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/windowjoin/issues/52"><small><span>#52 · Python</span>Starter</small><strong>Verify independent bracket tolerances on UTC Arrow timestamps ↗</strong><p>Check independent time bounds before and after each probe.</p><b>tests/test_index.py</b></a>
+      </li>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="49" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/windowjoin/issues/49"><small><span>#49 · Python</span>Starter</small><strong>Preserve Arrow metadata on a sliced probe batch ↗</strong><p>Keep schema information and original row order when joining a slice.</p><b>tests/test_index.py</b></a>
+      </li>
       <li data-kind="Browser" data-level="Starter" data-issue="22">
         <a href="https://github.com/Bloodstride-Labs/windowjoin/issues/22">
           <small><span>#22 · Browser</span>Starter</small>
@@ -427,11 +478,17 @@
       <div><a href="https://github.com/Bloodstride-Labs/pulse-asgi/blob/harshitgupta31415/implement-pulse/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi/discussions/15">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="62" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/62"><small><span>#62 · Python</span>Starter</small><strong>Test the custom pressure endpoint when a request has a query string ↗</strong><p>Verify pressure reporting when the request includes URL parameters.</p><b>tests/test_admission.py</b></a>
+      </li>
+      <li data-kind="Docs" data-level="Starter" data-issue="58" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/58"><small><span>#58 · Docs</span>Starter</small><strong>Explain a rolling restart with a stable readiness interval ↗</strong><p>Show how to refresh the list of worker processes during replacement.</p><b>README.md</b></a>
+      </li>
+      <li data-kind="Python" data-level="Advanced" data-issue="63" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/63"><small><span>#63 · Python</span>Advanced</small><strong>Support route-specific concurrency pools without splitting application lifespan ↗</strong><p>Keep application startup shared while limiting concurrency per route.</p><b>pulse_asgi/admission.py</b></a>
+      </li>
       <li data-kind="Python" data-level="Starter" data-issue="54" class="recent">
         <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/54"><small><span>#54 · Python</span>Starter</small><strong>Check a malformed line exactly on a reporting window boundary ↗</strong><p>Place one invalid JSON line at position three of a five-line stream and set the window size to three.</p><b>tests/test_access_report.py</b></a>
-      </li>
-      <li data-kind="Docs" data-level="Starter" data-issue="55" class="recent">
-        <a href="https://github.com/Bloodstride-Labs/pulse-asgi/issues/55"><small><span>#55 · Docs</span>Starter</small><strong>Document the operational difference between strict and permissive log windows ↗</strong><p>Show a three-line example with two valid access events and one malformed input.</p><b>README.md</b></a>
       </li>
     </ul>
   </section>
@@ -441,6 +498,15 @@
       <div><a href="https://github.com/Bloodstride-Labs/runmask/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/runmask/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="46" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/runmask/issues/46"><small><span>#46 · Tests</span>Starter</small><strong>Test a compressed crop restored onto an offset canvas ↗</strong><p>Move a cropped region to a different position and check its pixels.</p><b>tests/check.mjs</b></a>
+      </li>
+      <li data-kind="Tests" data-level="Starter" data-issue="40" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/runmask/issues/40"><small><span>#40 · Tests</span>Starter</small><strong>Check the set identities of an empty and a full mask ↗</strong><p>Compare empty and full masks on a rectangular image.</p><b>tests/check.mjs</b></a>
+      </li>
+      <li data-kind="Blood" data-level="Advanced" data-issue="47" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/runmask/issues/47"><small><span>#47 · Blood</span>Advanced</small><strong>Compute overlap across a batch of offset detections without decoding the canvas ↗</strong><p>Measure local masks without allocating a full canvas.</p><b>native/lib.blood</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="37" class="recent">
         <a href="https://github.com/Bloodstride-Labs/runmask/issues/37"><small><span>#37 · Tests</span>Starter</small><strong>Verify matches stay inside each image when IDs repeat ↗</strong><p>Use the same reference and prediction IDs in two different images.</p><b>tests/workflow.mjs</b></a>
       </li>
@@ -479,6 +545,15 @@
       <div><a href="https://github.com/Bloodstride-Labs/peakstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/peakstride/discussions/5">Ask a question ↗</a></div>
     </div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="46" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/peakstride/issues/46"><small><span>#46 · Tests</span>Starter</small><strong>Test a cached server response that ignores If-Match ↗</strong><p>Reject range responses from a different revision of the audio file.</p><b>tests/consumer.mjs</b></a>
+      </li>
+      <li data-kind="Tests" data-level="Starter" data-issue="43" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/peakstride/issues/43"><small><span>#43 · Tests</span>Starter</small><strong>Verify streaming waveform equality at a non-power-of-two step ↗</strong><p>Compare streamed records with a one-shot waveform at an uneven step.</p><b>tests/consumer.mjs</b></a>
+      </li>
+      <li data-kind="Tests" data-level="Starter" data-issue="39" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/peakstride/issues/39"><small><span>#39 · Tests</span>Starter</small><strong>Test malformed index headers without reading waveform data ↗</strong><p>Count reads to confirm invalid headers fail before loading bins.</p><b>tests/consumer.mjs</b></a>
+      </li>
       <li data-kind="Browser" data-level="Starter" data-issue="13">
         <a href="https://github.com/Bloodstride-Labs/peakstride/issues/13">
           <small><span>#13 · Browser</span>Starter</small>
@@ -512,6 +587,9 @@
     <div class="group-top"><h2 id="timestride"><img alt="" width="36" height="36" src="/timestride/mark.svg">Timestride</h2>
     <div><a href="https://github.com/Bloodstride-Labs/timestride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="/docs/timestride/">Example ↗</a></div></div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="37" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/timestride/issues/37"><small><span>#37 · Tests</span>Starter</small><strong>Verify batch parsing across one offset on both sides of midnight ↗</strong><p>Parse local timestamps on either side of a UTC date change.</p><b>tests/check.mjs</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="34" class="recent">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/34"><small><span>#34 · Tests</span>Starter</small><strong>Test invalid UTF-8 between two valid incident records ↗</strong><p>Inject a malformed UTF-8 sequence into the middle line of an incident stream.</p><b>tests/workflow.mjs</b></a>
       </li>
@@ -527,20 +605,8 @@
       <li data-kind="Browser" data-level="Intermediate" data-issue="8">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/8"><small><span>#8 · Browser</span>Intermediate</small><strong>Add an accessible CSV download of bucket assignments ↗</strong><p>Export exactly the successful preview in input order.</p><b>Browser</b></a>
       </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="11">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/11"><small><span>#11 · Blood</span>Advanced</small><strong>Format Unix milliseconds as fixed UTC text ↗</strong><p>Round-trip timestamps without a host date library.</p><b>Blood</b></a>
-      </li>
-      <li data-kind="SDK" data-level="Intermediate" data-issue="13">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/13"><small><span>#13 · SDK</span>Intermediate</small><strong>Provide type declarations for the JavaScript API ↗</strong><p>Give TypeScript callers checked parse and bucket signatures.</p><b>SDK</b></a>
-      </li>
-      <li data-kind="Python" data-level="Advanced" data-issue="14">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/14"><small><span>#14 · Python</span>Advanced</small><strong>Expose UTC parsing and bucketing through a Python binding ↗</strong><p>Use the native library to process log events from Python.</p><b>Python</b></a>
-      </li>
       <li data-kind="Tests" data-level="Intermediate" data-issue="15">
         <a href="https://github.com/Bloodstride-Labs/timestride/issues/15"><small><span>#15 · Tests</span>Intermediate</small><strong>Benchmark realistic log ingestion and grouping ↗</strong><p>Compare validated workloads with established date and array libraries.</p><b>Tests</b></a>
-      </li>
-      <li data-kind="Blood" data-level="Intermediate" data-issue="18">
-        <a href="https://github.com/Bloodstride-Labs/timestride/issues/18"><small><span>#18 · Blood</span>Intermediate</small><strong>Partition multi-month outage logs into bounded reporting windows ↗</strong><p>Split absolute incidents at UTC calendar boundaries before converting to relative ticks.</p><b>Blood</b></a>
       </li>
     </ul>
   </section>
@@ -548,6 +614,9 @@
     <div class="group-top"><h2 id="spanstride"><img alt="" width="36" height="36" src="/spanstride/mark.svg">Spanstride</h2>
     <div><a href="https://github.com/Bloodstride-Labs/spanstride/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="/docs/spanstride/">Example ↗</a></div></div>
     <ul>
+      <li data-kind="Tests" data-level="Starter" data-issue="38" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/38"><small><span>#38 · Tests</span>Starter</small><strong>Check attribution when one outage ends as another starts ↗</strong><p>Verify two adjoining outages share no time when their endpoints coincide.</p><b>tests/check.mjs</b></a>
+      </li>
       <li data-kind="Tests" data-level="Starter" data-issue="35" class="recent">
         <a href="https://github.com/Bloodstride-Labs/spanstride/issues/35"><small><span>#35 · Tests</span>Starter</small><strong>Test fractional error budgets across the Unix epoch ↗</strong><p>Use boundaries [-3, 0, 3], a crossing outage [-1, 1) and target 999999 ppm.</p><b>tests/check.mjs</b></a>
       </li>
@@ -560,17 +629,34 @@
       <li data-kind="Browser" data-level="Intermediate" data-issue="8">
         <a href="https://github.com/Bloodstride-Labs/spanstride/issues/8"><small><span>#8 · Browser</span>Intermediate</small><strong>Draw a keyboard-accessible timeline for coverage and gaps ↗</strong><p>Make short outages and idle windows visible in the demo.</p><b>Browser</b></a>
       </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="12">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/12"><small><span>#12 · Blood</span>Advanced</small><strong>Compute peak concurrent activity and its time ranges ↗</strong><p>Show when multiple bookings compete for the same resource.</p><b>Blood</b></a>
+    </ul>
+  </section>
+  <section class="group" data-project="cookbook" aria-labelledby="cookbook">
+    <div class="group-top">
+      <h2 id="cookbook"><img alt="" width="36" height="36" src="/logo.png">Cookbook</h2>
+      <div><a href="https://github.com/Bloodstride-Labs/cookbook/blob/main/CONTRIBUTING.md">Setup guide ↗</a><a href="https://github.com/Bloodstride-Labs/cookbook/discussions/10">Ask a question ↗</a></div>
+    </div>
+    <ul>
+      <li data-kind="Docs" data-level="Starter" data-issue="6" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/6"><small><span>#6 · Docs</span>Starter</small><strong>Explain how to run one recipe on Windows and macOS ↗</strong><p>Document the commands and expected output on each platform.</p><b>README.md</b></a>
       </li>
-      <li data-kind="Blood" data-level="Advanced" data-issue="13">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/13"><small><span>#13 · Blood</span>Advanced</small><strong>Support bounded streaming union across input batches ↗</strong><p>Merge sorted events without buffering an entire log file.</p><b>Blood</b></a>
+      <li data-kind="Python Tests" data-level="Starter" data-issue="5" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/5"><small><span>#5 · Python</span>Starter</small><strong>Test the error shown when a snapshot file changes ↗</strong><p>Change one byte in a temporary fixture and check the error message.</p><b>check.py</b></a>
       </li>
-      <li data-kind="SDK" data-level="Intermediate" data-issue="14">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/14"><small><span>#14 · SDK</span>Intermediate</small><strong>Add a typed JavaScript interface for interval results ↗</strong><p>Make range and duration fields discoverable to TypeScript users.</p><b>SDK</b></a>
+      <li data-kind="Tests" data-level="Starter" data-issue="4" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/4"><small><span>#4 · Tests</span>Starter</small><strong>Prove that a 100-region report keeps its final group ↗</strong><p>Check the last total at the 100-region input limit.</p><b>test-reports.mjs</b></a>
       </li>
-      <li data-kind="Python" data-level="Advanced" data-issue="15">
-        <a href="https://github.com/Bloodstride-Labs/spanstride/issues/15"><small><span>#15 · Python</span>Advanced</small><strong>Build a NumPy interval adapter for the C interface ↗</strong><p>Process contiguous int32 endpoints in Python with explicit shape checks.</p><b>Python</b></a>
+      <li data-kind="Docs" data-level="Starter" data-issue="3" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/3"><small><span>#3 · Docs</span>Starter</small><strong>Document the difference between zero, missing and a cancelled sale ↗</strong><p>Explain the different results for blanks, zeros and equal returns.</p><b>README.md</b></a>
+      </li>
+      <li data-kind="Tests" data-level="Starter" data-issue="2" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/2"><small><span>#2 · Tests</span>Starter</small><strong>Check that reordered CSV columns give identical reports ↗</strong><p>Swap both headers and values. Compare the four generated reports.</p><b>test-reports.mjs</b></a>
+      </li>
+      <li data-kind="Python" data-level="Advanced" data-issue="9" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/9"><small><span>#9 · Python</span>Advanced</small><strong>Add a reproducible snapshot refresh command ↗</strong><p>Export reviewed Git files and compare their digests in a dry run.</p><b>sources.json</b></a>
+      </li>
+      <li data-kind="Python" data-level="Advanced" data-issue="8" class="recent">
+        <a href="https://github.com/Bloodstride-Labs/cookbook/issues/8"><small><span>#8 · Python</span>Advanced</small><strong>Validate report contents in independent document readers ↗</strong><p>Read the generated documents and compare totals with the input data.</p><b>check.py</b></a>
       </li>
     </ul>
   </section>
@@ -580,7 +666,7 @@
     <h2>Your first change</h2>
     <ol>
       <li><h3>Choose your setup</h3><p>Starter tasks have a small scope. Intermediate tasks may need a local build or extra test dependencies. For advanced tasks, discuss the API and test plan before coding. Check the project’s setup guide.</p></li>
-      <li><h3>Run the example</h3><p>Fork the repo, clone your fork and branch from the default branch. For a browser task, use <code>web</code> for the new libraries and SDK. For Maskstride, Framegate, Windowjoin or Pulse ASGI, use <code>site</code>. Run the matching command from the repo root and open <a href="http://127.0.0.1:8000/">localhost on port 8000</a>.</p>
+      <li><h3>Run the example</h3><p>Fork the repo, clone your fork and branch from the default branch. For the cookbook, run <code>python check.py</code> with Python 3.12+ and Node.js 22+. For a browser task, use <code>web</code> for the new libraries and SDK. For Maskstride, Framegate, Windowjoin or Pulse ASGI, use <code>site</code>. Run the matching command from the repo root and open <a href="http://127.0.0.1:8000/">localhost on port 8000</a>.</p>
         <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory site
 python -m http.server 8000 --bind 127.0.0.1 --directory web</code></pre></li>
       <li><h3>Share the result</h3><p>Run the checks listed in the issue. Use the repository’s PR template. Link the issue and report the checks you ran. Unless you are the maintainer account harshitgupta31415, under AI disclosure write <code>AI assistance: No</code> or <code>AI assistance: Yes</code>. For Yes, add a separate <code>Model:</code> line naming the models used, then describe their role and how you verified the result.</p><p>If you get stuck, ask in the project’s welcome discussion with a small example.</p></li>
