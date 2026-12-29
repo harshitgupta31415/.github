@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./directory.css">
 <script defer src="./project-stars.js"></script>
 <script defer src="./directory.js"></script>
+<link rel="stylesheet" href="./replay.css">
 </head>
 <body data-view="lab">
 <header><div class="wrap bar">
@@ -240,6 +241,42 @@
     <section class="slice" id="measurements">
       <h2>Benchmarks</h2>
       <p class="detail">Selected results for specific workloads. Open each study for all cases, test conditions and tradeoffs. See <a href="/validation/">release checks for all 17 libraries</a>.</p>
+      <div class="bs-board">
+<div class="bs-replay" id="study-jsonstride" role="region" aria-labelledby="study-jsonstride-title">
+<div class="bs-kicker">Recorded input · 90 rounds</div>
+<h3 id="study-jsonstride-title">Jsonstride · JSON field projection</h3>
+<p>234 USGS records · 6 candidate paths · 3 output fields</p>
+<strong class="bs-ratio">1.21×</strong>
+<p>Throughput vs JSON.parse + stringify on this workload. Jsonstride finished first against this reference in 72 of 90 rounds.</p>
+<div class="bs-bars"><div class="bs-row"><span>Jsonstride</span><b>2.980 ms</b></div>
+<div class="bs-rail bs-new" aria-hidden="true"><i style="--share:11.624%"></i></div>
+<div class="bs-row"><span>JSON.parse + stringify</span><b>3.615 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:14.102%"></i></div>
+<div class="bs-row"><span>Previous Jsonstride</span><b>25.634 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:100.000%"></i></div>
+</div>
+<p class="bs-meta">Median time per full pass · Shorter is faster · 8.60× the previous build’s throughput</p>
+<a href="https://jsonstride.vercel.app/#benchmarks">See Jsonstride results ↗</a>
+</div>
+<div class="bs-replay" id="study-framegate" role="region" aria-labelledby="study-framegate-title">
+<div class="bs-kicker">Recorded input · 90 rounds</div>
+<h3 id="study-framegate-title">Framegate · Motion clip generation</h3>
+<p>795 grayscale frames · 192 × 144 · 11 matching clips</p>
+<strong class="bs-ratio">2.93×</strong>
+<p>Throughput vs OpenCV Python on this workload. Framegate finished first against this reference in 90 of 90 rounds.</p>
+<div class="bs-bars"><div class="bs-row"><span>Framegate</span><b>12.326 ms</b></div>
+<div class="bs-rail bs-new" aria-hidden="true"><i style="--share:34.142%"></i></div>
+<div class="bs-row"><span>OpenCV Python</span><b>36.101 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:100.000%"></i></div>
+<div class="bs-row"><span>Previous Framegate</span><b>29.810 ms</b></div>
+<div class="bs-rail" aria-hidden="true"><i style="--share:82.573%"></i></div>
+</div>
+<p class="bs-meta">Median time per full pass · Shorter is faster · 2.42× the previous build’s throughput</p>
+<a href="https://framegate.vercel.app/#clip-replay">See Framegate results ↗</a>
+</div>
+      </div>
+      <p class="detail">Three runs on one Intel Core i5-13420H laptop. Both tests used Node.js 26 on Windows x64. Video timings exclude decoding and resizing. <a href="https://github.com/Bloodstride-Labs/.github/tree/main/benchmarks/field/optimized">Reproduce these comparisons ↗</a></p>
+      <h3>More workloads</h3>
       <div class="studyList">
   <a href="https://framegate.vercel.app/#benchmarks"><span><strong>Framegate</strong><small>1080p BGR camera pan · 0.8908 ms vs OpenCV · 5.5167 ms</small></span><span>OpenCV, NumPy, Rust wide and Rust imageproc</span><b aria-hidden="true">↗</b></a>
   <a href="https://maskstride.vercel.app/#bench"><span><strong>Maskstride</strong><small>Foreground count and bounds · 0.442 ms vs OpenCV · 0.708 ms</small></span><span>OpenCV, NumPy, packed NumPy, pycocotools, Rust ultrafast-pycocotools and Pillow</span><b aria-hidden="true">↗</b></a>
